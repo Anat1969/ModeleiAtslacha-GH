@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1100" class="glyph" viewBox="0 0 160 110" role="img" aria-label="שרטוט: ניתוח SWOT"><style>svg {
+  /* בסיס: לבן, אוויר ושחור */
+  --paper: #FFFFFF;
+  --sheet: #FFFFFF;
+  --ink: #17191C;
+  --ink-soft: #55575C;
+  --ink-mute: #8A8C91;
+  --rule: #E4E5E8;
+  --rule-soft: #F0F1F3;
+  /* צבעי תפקיד בלבד (תעודת DNA) */
+  --key: #1F2A44;            /* דיו־מפתח: בחירה ונתיב */
+  --key-soft: #3C4A6B;
+  --key-wash: #EEF0F5;
+  --ev-strong: #17694F;      /* ירוק־ראיה */
+  --ev-partial: #A8730F;     /* ענבר־חלקי */
+  --ev-anecdotal: #7A5C8E;   /* סגול־סיפור */
+  --ev-untested: #A3A5AA;    /* אפור־לא־נבדק */
+  --cut: #B03030;            /* בעיה ואזהרה */
+  --cut-wash: #FCEEEE;
+  --bank: #1D7F5F;           /* פתרון */
+  --bank-wash: #E8F5EF;
+  --marker: #FFE45C;         /* מרקר תובנה */
+  --shadow-1: 0 1px 0 rgba(23, 25, 28, .05), 0 2px 8px rgba(23, 25, 28, .06);
+  --shadow-2: 0 2px 0 rgba(23, 25, 28, .07), 0 12px 26px rgba(23, 25, 28, .11);
+  --font: "IBM Plex Sans Hebrew", -apple-system, "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", "IBM Plex Sans Hebrew", ui-monospace, monospace;
+  --gap: clamp(10px, 1.2vw, 18px);
+}
+.g-b.g-s { font-weight: 700; fill: var(--ink); }
+.glyph { width: 100%; height: auto; display: block; direction: ltr; color: var(--ink); overflow: visible; }
+.g-line { fill: none; stroke: var(--ink); stroke-width: 1.4; }
+.g-faint { stroke: var(--ink-mute); stroke-dasharray: 3 3; }
+.g-grid { stroke: var(--rule); stroke-width: 1; }
+.g-cell { fill: #fff; stroke: var(--ink-mute); stroke-width: 1.2; }
+.g-ink { fill: var(--key); }
+.g-fill { fill: var(--key-soft); }
+.g-mark { fill: var(--marker); opacity: .75; }
+.g-ring { fill: rgba(31, 42, 68, .1); stroke: var(--key); stroke-width: 1.4; }
+.g-curve { fill: none; stroke: var(--key); stroke-width: 2.2; stroke-linecap: round; }
+.g-red { stroke: var(--cut); } .g-green { stroke: var(--bank); }
+.g-arrow { fill: none; stroke: var(--ink-soft); stroke-width: 1.6; color: var(--ink-soft); }
+.g-red-l { stroke: var(--cut); stroke-width: 2.4; } .g-amber-l { stroke: var(--ev-partial); stroke-width: 2.4; } .g-green-l { stroke: var(--bank); stroke-width: 2.4; } .g-ink-l { stroke: var(--key); stroke-width: 2; stroke-dasharray: 3 2; }
+.g-t { font: 11px var(--font); fill: var(--ink-soft); }
+.g-b { font-weight: 700; fill: var(--ink); }
+.g-s { font: 10px var(--font); fill: var(--ink-mute); }
+.g-w { font: 600 12px var(--font); fill: #fff; }
+.g-red-t { fill: var(--cut); } .g-green-t { fill: var(--bank); } .g-amber-t { fill: var(--ev-partial); }
+.g-drift { stroke: var(--ink-mute); stroke-width: 2; stroke-dasharray: 4 3; }
+.g-reddot { fill: var(--cut); }
+.g-gap { font: 600 11px var(--mono); fill: var(--cut); }
+.g-num { font: 600 18px var(--mono); fill: var(--ink); }
+.g-drift.draw { stroke-dasharray: 4 3; stroke-dashoffset: 0; animation: fadein .8s both; animation-delay: var(--d, 0ms); }
+.draw,.pop{animation:none!important;opacity:1!important;stroke-dashoffset:0!important;transform:none!important}</style><rect width="160" height="110" fill="#f3eee1"/><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="currentColor"/></marker></defs>
+    <rect class="g-line" x="70" y="12" width="80" height="70"/><line class="g-line" x1="110" y1="12" x2="110" y2="82"/><line class="g-line" x1="70" y1="47" x2="150" y2="47"/>
+    <text class="g-s" x="90" y="34" text-anchor="middle">S</text><text class="g-s" x="130" y="34" text-anchor="middle">W</text><text class="g-s" x="90" y="69" text-anchor="middle">O</text><text class="g-s" x="130" y="69" text-anchor="middle">T</text>
+    <path class="g-arrow draw" d="M68 47 H38" marker-end="url(#ah)"/>
+    <rect class="g-ink" x="6" y="34" width="30" height="26"/><text class="g-w" x="21" y="51" text-anchor="middle">?</text>
+    <text class="g-s" x="80" y="102" direction="rtl" text-anchor="middle">מחויב לשאלה אחת</text></svg>

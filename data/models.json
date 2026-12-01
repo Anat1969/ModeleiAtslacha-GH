@@ -1,7 +1,7 @@
 {
   "meta": {
     "version": "1.0.0",
-    "updated": "2026-11-02",
+    "updated": "2026-12-01",
     "tableNotice": "טבלת ההתאמה היא הערכה שמבוססת על הדוח \"מודלי חשיבה בבדיקה\", לא תוצאה מבוקרת.",
     "sourcesNotice": "המקורות הוצלבו מול הדוח \"מודלי חשיבה בבדיקה\" (docs/research-report.md). מקור שלא מופיע בדוח מסומן ברשימת המחקר: docs/research-status.md.",
     "evidenceLevels": {
@@ -1097,10 +1097,12 @@
       "control": "איזו משימה העברת לרבע \"לא חשוב\" שמישהו אחר היה קורא לה חשובה?",
       "sources": [
         {
-          "text": "Covey, S. R. (1989). The 7 Habits of Highly Effective People. Free Press."
+          "text": "Covey, S. R. (1989). The 7 Habits of Highly Effective People. Free Press.",
+          "url": "https://openlibrary.org/isbn/9780671663988"
         },
         {
-          "text": "Eisenhower, D. D. (1954). Address at the Second Assembly of the World Council of Churches, Evanston, Illinois, 19 August 1954."
+          "text": "Eisenhower, D. D. (1954). Address at the Second Assembly of the World Council of Churches, Evanston, Illinois, 19 August 1954.",
+          "url": "https://www.presidency.ucsb.edu/documents/address-the-second-assembly-the-world-council-churches-evanston-illinois"
         },
         {
           "text": "Zhu, M., Yang, Y., & Hsee, C. K. (2018). The mere urgency effect. Journal of Consumer Research, 45(3), 673–690.",
@@ -1155,6 +1157,11 @@
           "who": "סטיבן קובי",
           "what": "הפך את הטבלה לליבה של ספר ותוכנית הדרכה לניהול זמן אישי",
           "year": 1989
+        },
+        {
+          "who": "אגף שירותי המשפחה והילד של מדינת ג׳ורג׳יה (Georgia Division of Family and Children Services)",
+          "what": "דף עבודה \"Covey Time Management Matrix – Activities\" למיון פעילויות לפי ארבעת הרבעים, בהדרכת עובדי ציבור",
+          "url": "https://dfcs.georgia.gov/document/document/covey-time-management-matrix/download"
         }
       ],
       "post": "אייזנהאואר מעולם לא צייר את המטריצה שקרויה על שמו.\nב-1954 הוא ציטט בנאום משפט על בעיות דחופות וחשובות. 35 שנה אחר כך, סטיבן קובי הפך את המשפט לטבלה.\nהרעיון עדיין חזק: מה שדחוף צועק, ומה שחשוב שותק.\nדרך מעשית: בתחילת השבוע, בחרו משימה אחת שחשובה ולא דחופה, וקבעו לה שעתיים קבועות ביומן לפני כל דבר אחר.\nאבל זהירות: \"חשוב\" תלוי בעמדה. בין מחלקות, הטבלה מסתירה מאבק כוח.\nבצוות תכנון עירוני, הרבע החשוב והלא דחוף הוא בדרך כלל תוכנית האב, וזו בדיוק העבודה שנדחית שוב ושוב.\nמה המשימה החשובה שלכם שאף אחד לא שואל עליה?"
@@ -1163,11 +1170,11 @@
       "id": "raci",
       "name": "מטריצת RACI",
       "nameEn": "RACI Matrix",
-      "author": "מקור ראשוני לא אותר",
+      "author": "ג׳ורג׳ סטיינר ול. רוט: תרשים אחריות קווי",
       "authorEn": "Unknown origin",
       "attributedTo": null,
-      "correction": "הכלי נפוץ בספרות ניהול פרויקטים, אבל המקור הראשוני שלו לא נבדק במסגרת המחקר.",
-      "year": null,
+      "correction": "המקור המוקדם ביותר שאומת למטריצת אחריות הוא \"Linear Organization Charts\" של סטיינר ורוט, 1959. ראשי התיבות RACI עצמם לא נמצאו במקור מתועד.",
+      "year": 1959,
       "context": "ניהול פרויקטים ותהליכים ארגוניים.",
       "assumption": "אפשר לפרק עבודה לשלבים ברורים, ולכל שלב יש בעלים מוסכם.",
       "problemTypes": [
@@ -1186,6 +1193,14 @@
       "sources": [
         {
           "text": "לא נבדק במקורות ראשוניים. ממתין לבדיקה ולהוספה לרשימת המחקר."
+        },
+        {
+          "text": "Steiner, G. A., & Root, L. (1959). Linear organization charts. California Management Review, 1(2).",
+          "url": "https://doi.org/10.2307/41165342"
+        },
+        {
+          "text": "Hamilton, T. (1968). Clarifying responsibility relationships. California Management Review, 10(3).",
+          "url": "https://doi.org/10.2307/41164116"
         }
       ],
       "short": "RACI",
@@ -1221,7 +1236,18 @@
           "x": "טיול שנתי: המורה מבצעת, המנהל מאשר, ההורים מעודכנים."
         }
       ],
-      "applied": [],
+      "applied": [
+        {
+          "who": "משרד התחבורה הבריטי (UK Department for Transport), מערכת Street Manager",
+          "what": "מסמך הנחיה לשימוש ב-RACI בארגונים שעוברים למערכת הדיגיטלית לניהול עבודות ברחובות. הכלל שבו: בכל שורה תמיד יש A אחד",
+          "url": "https://department-for-transport-streetmanager.github.io/street-manager-docs/assets/files/business-change/RACI%20.pdf"
+        },
+        {
+          "who": "נציבות שירות הציבור של ניו סאות׳ ויילס (NSW Public Service Commission)",
+          "what": "תבנית RACI לשירות הציבורי, עם עמודות בדיקה לספירת תפקידי האחריות והמאשרים בכל פעילות",
+          "url": "https://www.psc.nsw.gov.au/assets/psc/documents/raci_model.pdf"
+        }
+      ],
       "post": "לכלי שכולם משתמשים בו אין מקור ידוע.\nRACI מופיע בכל תבנית לניהול פרויקטים, ולא אותר מי המציא אותו ואם מישהו בדק שהוא עובד.\nהתובנה שבו פשוטה: אחראי אחד, לא ועדה. משבצת כהה אחת בכל שורה.\nדרך מעשית: מציגים את הטבלה לכל המשתתפים, ומבקשים מכל אחד לסמן איפה הוא לא מסכים. שם הבעיה האמיתית.\nכשהאחריות עצמה שנויה במחלוקת, הטבלה לא תפתור את זה.\nבתהליך היתר בנייה, למשל, מהנדס העיר הוא המאשר היחיד, ומחלקות התנועה והסביבה רק מתייעצות. כשזה לא כתוב, כל מחלקה מחכה לשנייה.\nבאיזה שלב אצלכם שני אנשים בטוחים שהם המאשרים?"
     },
     {
@@ -1254,7 +1280,8 @@
           "url": "https://doi.org/10.1016/j.lrp.2023.102304"
         },
         {
-          "text": "Hill, T., & Westbrook, R. (1997). SWOT analysis: It's time for a product recall. Long Range Planning, 30(1), 46–52."
+          "text": "Hill, T., & Westbrook, R. (1997). SWOT analysis: It's time for a product recall. Long Range Planning, 30(1), 46–52.",
+          "url": "https://doi.org/10.1016/S0024-6301(96)00095-7"
         }
       ],
       "short": "SWOT",
@@ -1311,9 +1338,19 @@
           "who": "היל ווסטברוק",
           "what": "בדקו את השימוש ב-20 חברות. רק ב-3 התוצר שימש בהמשך",
           "year": 1994
+        },
+        {
+          "who": "משרד הפיתוח האזורי של צ׳כיה (Ministerstvo pro místní rozvoj)",
+          "what": "מדריך שיטתי ל-SWOT כחלק מאסטרטגיה ציבורית, לרשויות ולמשרדים, בתוך פרויקט לחיזוק התכנון האסטרטגי במגזר הציבורי. גרסה ראשונה 2021, שנייה 2023",
+          "year": 2023,
+          "url": "https://mmr.gov.cz/getmedia/88843816-1ced-4ce7-af9b-7b75f6619f4a/SWOT-analyza-textova-cast_fin.pdf.aspx?ext=.pdf"
         }
       ],
-      "post": "כמעט אף אחד לא משתמש בתוצר של SWOT.\nבמחקר על 20 חברות בבריטניה, רק ב-3 התוצר שימש בהמשך. והמקור? לא אלברט האמפרי, אלא קבוצה במכון המחקר של סטנפורד, שבנתה תהליך השתתפותי שבו כל מנהל רשם סוגיות של היחידה שלו.\nהתובנה: SWOT בלי שאלה הוא טקס.\nדרך מעשית: מנסחים קודם החלטה של כן או לא, ורק אחר כך ממלאים עד 5 פריטים בכל משבצת.\nבעירייה, השאלה יכולה להיות \"לחדש את המרכז הקהילתי או לבנות חדש?\". הטבלה קיימת רק כדי לענות עליה, ונגמרת כשההחלטה מתקבלת.\nאיזו החלטה שלכם השתנתה בזכות טבלת SWOT?"
+      "post": "כמעט אף אחד לא משתמש בתוצר של SWOT.\nבמחקר על 20 חברות בבריטניה, רק ב-3 התוצר שימש בהמשך. והמקור? לא אלברט האמפרי, אלא קבוצה במכון המחקר של סטנפורד, שבנתה תהליך השתתפותי שבו כל מנהל רשם סוגיות של היחידה שלו.\nהתובנה: SWOT בלי שאלה הוא טקס.\nדרך מעשית: מנסחים קודם החלטה של כן או לא, ורק אחר כך ממלאים עד 5 פריטים בכל משבצת.\nבעירייה, השאלה יכולה להיות \"לחדש את המרכז הקהילתי או לבנות חדש?\". הטבלה קיימת רק כדי לענות עליה, ונגמרת כשההחלטה מתקבלת.\nאיזו החלטה שלכם השתנתה בזכות טבלת SWOT?",
+      "israel": {
+        "text": "התוכנית האסטרטגית של עיריית תל אביב-יפו (חזון העיר, 2017) כללה ניתוח SWOT של מצב העיר, דרך ארבע עדשות הערכים של התוכנית, ושילבה ממצאים מסדנאות בעלי עניין.",
+        "url": "https://www.tel-aviv.gov.il/Residents/Development/DocLib1/City%20Vision%202017.pdf"
+      }
     },
     {
       "id": "five-forces",
@@ -1341,14 +1378,16 @@
       "control": "מה מבדיל אתכם ממתחרה באותו ענף, ואיזה כוח לא מסביר את זה?",
       "sources": [
         {
-          "text": "Porter, M. E. (1979). How competitive forces shape strategy. Harvard Business Review, 57(2), 137–145."
+          "text": "Porter, M. E. (1979). How competitive forces shape strategy. Harvard Business Review, 57(2), 137–145.",
+          "url": "https://hbr.org/1979/03/how-competitive-forces-shape-strategy"
         },
         {
           "text": "Rumelt, R. P. (1991). How much does industry matter? Strategic Management Journal, 12(3), 167–185.",
           "url": "https://doi.org/10.1002/smj.4250120302"
         },
         {
-          "text": "McGahan, A. M., & Porter, M. E. (1997). How much does industry matter, really? Strategic Management Journal, 18(S1), 15–30."
+          "text": "McGahan, A. M., & Porter, M. E. (1997). How much does industry matter, really? Strategic Management Journal, 18(S1), 15–30.",
+          "url": "https://ideas.repec.org/a/bla/stratm/v18y1997is1p15-30.html"
         }
       ],
       "short": "חמשת הכוחות",
@@ -1421,10 +1460,12 @@
       "control": "במה המשתמש השתמש לפניכם כדי לעשות את אותה עבודה?",
       "sources": [
         {
-          "text": "Christensen, C. M., & Raynor, M. E. (2003). The Innovator's Solution. Harvard Business School Press."
+          "text": "Christensen, C. M., & Raynor, M. E. (2003). The Innovator's Solution. Harvard Business School Press.",
+          "url": "https://archive.org/details/innovatorssoluti00chri"
         },
         {
-          "text": "Christensen, C. M., Hall, T., Dillon, K., & Duncan, D. S. (2016). Know your customers' \"jobs to be done\". Harvard Business Review, 94(9), 54–62."
+          "text": "Christensen, C. M., Hall, T., Dillon, K., & Duncan, D. S. (2016). Know your customers' \"jobs to be done\". Harvard Business Review, 94(9), 54–62.",
+          "url": "https://hbr.org/2016/09/know-your-customers-jobs-to-be-done"
         }
       ],
       "short": "JTBD",
@@ -1476,6 +1517,11 @@
           "who": "קלייטון כריסטנסן ועמיתיו",
           "what": "תיאור מקרים של חברות שזיהו \"עבודה\" במקום פלח שוק",
           "year": 2016
+        },
+        {
+          "who": "סוכנות הטרנספורמציה הדיגיטלית של ממשלת אוסטרליה (Digital Transformation Agency)",
+          "what": "תקן השירות הדיגיטלי, קריטריון 1, שואל מהי \"העבודה\" שאנשים מנסים להשלים ומבקש לנסח אותה במילים של המשתמשים",
+          "url": "https://dta.gov.au/help-and-advice/digital-service-standard/digital-service-standard-criteria/1-understand-user-needs"
         }
       ],
       "post": "אף אחד לא רוצה ספסל.\nאישה מבוגרת בדרך מהשוק רוצה לנוח בלי להרגיש חלשה. זו \"העבודה\", והספסל הוא רק הדרך לעשות אותה.\nJTBD מבקש לשאול מה אנשים מנסים להשיג, ובמה הם משתמשים היום במקום.\nהתשובה משנה תכנון: ספסלים כל 100 מטר, עם משענת יד, ולא רק בכיכר.\nאזהרה הוגנת: השיטה כמעט לא נבדקה במחקר מבוקר. היא נשענת על מקרי בוחן.\nבכיכר העירייה, העבודה בשבת בבוקר היא מפגש, ובערב היא מעבר בטוח. אותו מרחב, שתי עבודות, ושני תכנונים שונים של תאורה וישיבה.\nאיזו \"עבודה\" אנשים שוכרים את המרחב שלכם לעשות?"
@@ -1506,7 +1552,8 @@
       "control": "איזו תכונה שהייתה מפתיעה לפני חמש שנים היא היום מובנת מאליה?",
       "sources": [
         {
-          "text": "Kano, N., Seraku, N., Takahashi, F., & Tsuji, S. (1984). Attractive quality and must-be quality. Journal of the Japanese Society for Quality Control, 14(2), 147–156."
+          "text": "Kano, N., Seraku, N., Takahashi, F., & Tsuji, S. (1984). Attractive quality and must-be quality. Journal of the Japanese Society for Quality Control, 14(2), 147–156.",
+          "url": "https://doi.org/10.20684/quality.14.2_147"
         },
         {
           "text": "Kano, N. (2001). Life cycle and creation of attractive quality. Proceedings of the 4th QMOD Conference, Linköping."
@@ -1551,6 +1598,12 @@
           "who": "נוריאקי קאנו",
           "what": "עקב אחרי תכונות לאורך זמן והראה שהן נודדות בין הקטגוריות",
           "year": 2001
+        },
+        {
+          "who": "מחקר על הרכבת העירונית בסין (Transport, 2021)",
+          "what": "מודל קאנו לבחירת מדדי שירות מתוך 24 מדדים; שלושה סומנו לשיפור דחוף: מעבר באותו מפלס, שירות הצוות וניקיון",
+          "year": 2021,
+          "url": "https://doi.org/10.3846/transport.2021.16003"
         }
       ],
       "post": "שלט רחוק היה מפתיע ב-1983, ומובן מאליו ב-1998.\nנוריאקי קאנו הראה שתכונה עוברת קטגוריות עם הזמן: מושכת, אחר כך ליניארית, ובסוף תכונת חובה שרק החיסרון שלה מורגש.\nבדיור ציבורי, גינה קהילתית על הגג מושכת היום, ותהיה חובה בעוד עשור.\nדרך מעשית: חוזרים על שאלון קאנו בכל תוכנית חדשה, ולא מניחים שהסיווג של פעם עדיין נכון.\nהצללה בתחנות אוטובוס עברה את אותה דרך בעשור אחד: מתוספת נעימה, שאיש לא ביקש, לתכונה שבלעדיה התושבים כועסים ופונים למוקד.\nאיזו תכונה בעיר שלכם הפכה ממפתיעה למובנת מאליה?"
@@ -1582,17 +1635,20 @@
       "control": "איך אפשר להשיג את המספר ולפספס את המטרה?",
       "sources": [
         {
-          "text": "Grove, A. S. (1983). High Output Management. Random House."
+          "text": "Grove, A. S. (1983). High Output Management. Random House.",
+          "url": "https://archive.org/details/dli.ernet.213936"
         },
         {
           "text": "Locke, E. A., & Latham, G. P. (2002). Building a practically useful theory of goal setting and task motivation. American Psychologist, 57(9), 705–717.",
           "url": "https://doi.org/10.1037/0003-066X.57.9.705"
         },
         {
-          "text": "Ordóñez, L. D., Schweitzer, M. E., Galinsky, A. D., & Bazerman, M. H. (2009). Goals gone wild. Academy of Management Perspectives, 23(1), 6–16."
+          "text": "Ordóñez, L. D., Schweitzer, M. E., Galinsky, A. D., & Bazerman, M. H. (2009). Goals gone wild. Academy of Management Perspectives, 23(1), 6–16.",
+          "url": "https://doi.org/10.5465/amp.2009.37007999"
         },
         {
-          "text": "Doerr, J. (2018). Measure What Matters. Portfolio."
+          "text": "Doerr, J. (2018). Measure What Matters. Portfolio.",
+          "url": "https://openlibrary.org/works/OL20186311W"
         }
       ],
       "short": "OKR",
@@ -1639,6 +1695,18 @@
           "who": "ג׳ון דור, גוגל",
           "what": "הכניס את השיטה לגוגל",
           "year": 1999
+        },
+        {
+          "who": "משרד כוח האדם של קליפורניה (CalHR) וסוכנות התפעול הממשלתי (Government Operations Agency)",
+          "what": "תוכנית הכשרה ב-OKR לצוותים במשרדי המדינה, אחרי פיילוט שהובילה סוכנות התפעול ב-2023",
+          "year": 2023,
+          "url": "http://www.calhr.ca.gov/Training/Pages/OKRs/"
+        },
+        {
+          "who": "הסוכנות הלאומית לחינוך של פינלנד (Opetushallitus)",
+          "what": "פיילוט OKR ב-2021 עד 2023 בשלושה תחומים, ובתחילת 2024 הרחבה לכל הארגון, עם שנה שלמה ללמידת השיטה",
+          "year": 2024,
+          "url": "https://www.oph.fi/fi/blogi/tavoitejohtamisen-okr-malli-julkishallinnossa-suuntaa-selkeytta-ja-yhdessa-oppimista"
         }
       ],
       "post": "מדד \"10 כנסים\" הוא לא תוצאה.\nאנדי גרוב פיתח באינטל שיטה שבה לכל מטרה יש תוצאות מפתח מדידות. מחקר על יעדים מראה שהם מגבירים ביצועים, וגם מתעד נזקים: צמצום הקשב והתנהגות לא אתית.\nהתובנה: מה שנמדד הוא מה שנעשה.\nדרך מעשית: לכל תוצאת מפתח שואלים, \"איך אפשר להשיג את המספר ולפספס את המטרה?\". ואז מתקנים.\nבמחלקת רישוי, מדד של \"היתרים שהונפקו\" מעודד היתרים מהירים, ולא בהכרח מרחב טוב יותר לתושבים שגרים בו.\nמה המדד אצלכם שמעודד את ההתנהגות הלא נכונה?"
@@ -1674,13 +1742,16 @@
           "text": "Kahneman, D., & Tversky, A. (1979). Intuitive prediction: Biases and corrective procedures. TIMS Studies in Management Science, 12, 313–327."
         },
         {
-          "text": "Flyvbjerg, B. (2006). From Nobel Prize to project management: Getting risks right. Project Management Journal, 37(3), 5–15."
+          "text": "Flyvbjerg, B. (2006). From Nobel Prize to project management: Getting risks right. Project Management Journal, 37(3), 5–15.",
+          "url": "https://www.pmi.org/learning/library/nobel-project-management-reference-class-forecasting-8068"
         },
         {
-          "text": "HM Treasury (2003). The Green Book: Appraisal and Evaluation in Central Government. London."
+          "text": "HM Treasury (2003). The Green Book: Appraisal and Evaluation in Central Government. London.",
+          "url": "https://webarchive.nationalarchives.gov.uk/ukgwa/20080910142900mp_/http://www.hm-treasury.gov.uk/media/3/F/green_book_260907.pdf"
         },
         {
-          "text": "Kahneman, D. (2011). Thinking, Fast and Slow. Farrar, Straus and Giroux."
+          "text": "Kahneman, D. (2011). Thinking, Fast and Slow. Farrar, Straus and Giroux.",
+          "url": "https://academic.macmillan.com/academictrade/9780374533557/thinkingfastandslow"
         }
       ],
       "short": "מחלקת ייחוס",
@@ -1728,9 +1799,25 @@
           "who": "בנט פליבייר",
           "what": "יישם בפרויקטי תשתית, ובהמשך גם בהולנד, בדנמרק, בשווייץ ובהונג קונג",
           "year": 2004
+        },
+        {
+          "who": "משרד התחבורה הבריטי (UK Department for Transport)",
+          "what": "תוספות להטיית אופטימיות לפי מחלקות ייחוס, על בסיס Flyvbjerg & COWI (2004); חובה לרשויות שמבקשות מימון לתחבורה",
+          "year": 2004,
+          "url": "https://arxiv.org/pdf/1302.3642"
+        },
+        {
+          "who": "Ove Arup and Partners Scotland, עבור הפרלמנט הסקוטי",
+          "what": "שימוש ראשון בתוספות על קו 2 של הרכבת הקלה באדינבורו: 320 מיליון ליש\"ט בתוכנית, 400 מיליון באחוזון ה-80",
+          "year": 2004,
+          "url": "https://arxiv.org/pdf/1302.3642"
         }
       ],
-      "post": "הפרויקט שלכם לא מיוחד כמו שנדמה לכם.\nדניאל כהנמן סיפר על צוות שהעריך שנתיים לכתיבת ספר לימוד. צוותים דומים לקחו שבע עד עשר שנים, והצוות סיים אחרי שמונה.\nמכאן \"המבט מבחוץ\": מתחילים מההתפלגות של פרויקטים דומים, ורק אחר כך מתאימים.\nזה המודל עם הראיות החזקות ביותר באפליקציה. האוצר הבריטי מחייב אותו מ-2003.\nדרך מעשית: לפני תקציב, אוספים 10 עד 20 פרויקטים דומים ובודקים בכמה חרגו.\nבתחבורה ציבורית, קווי רכבת קלה בערים אחרות הם מחלקת הייחוס הטבעית לכל קו חדש שמתוכנן אצלנו.\nבכמה חרג הפרויקט האחרון שלכם?"
+      "post": "הפרויקט שלכם לא מיוחד כמו שנדמה לכם.\nדניאל כהנמן סיפר על צוות שהעריך שנתיים לכתיבת ספר לימוד. צוותים דומים לקחו שבע עד עשר שנים, והצוות סיים אחרי שמונה.\nמכאן \"המבט מבחוץ\": מתחילים מההתפלגות של פרויקטים דומים, ורק אחר כך מתאימים.\nזה המודל עם הראיות החזקות ביותר באפליקציה. האוצר הבריטי מחייב אותו מ-2003.\nדרך מעשית: לפני תקציב, אוספים 10 עד 20 פרויקטים דומים ובודקים בכמה חרגו.\nבתחבורה ציבורית, קווי רכבת קלה בערים אחרות הם מחלקת הייחוס הטבעית לכל קו חדש שמתוכנן אצלנו.\nבכמה חרג הפרויקט האחרון שלכם?",
+      "israel": {
+        "text": "הדוגמה המכוננת של המבט מבחוץ התרחשה בישראל: צוות שכתב תוכנית לימודים חדשה לתיכונים העריך 18 עד 30 חודשים, וסיים אחרי שמונה שנים.",
+        "url": "https://arxiv.org/pdf/1302.3642"
+      }
     },
     {
       "id": "rittel-webber",
@@ -1765,6 +1852,10 @@
         {
           "text": "Rittel, H. W. J., & Webber, M. M. (1973). Dilemmas in a general theory of planning. Policy Sciences, 4(2), 155–169.",
           "url": "https://doi.org/10.1007/BF01405730"
+        },
+        {
+          "text": "Head, B. W. (2022). Wicked Problems in Public Policy: Understanding and Responding to Complex Challenges. Palgrave Macmillan (open access).",
+          "url": "https://doi.org/10.1007/978-3-030-94580-0"
         }
       ],
       "short": "ריטל-וובר",
@@ -1806,6 +1897,12 @@
           "who": "נציבות שירות המדינה האוסטרלית",
           "what": "מסמך מדיניות על ניהול בעיות מרושעות בממשלה",
           "year": 2007
+        },
+        {
+          "who": "ICMA, איגוד מנהלי הערים והמחוזות הבינלאומי (International City/County Management Association)",
+          "what": "מאמר הדרכה למנהלי ערים, מאת מייק האגינס (Mike Huggins), לשעבר מנהל העיר או קלייר (Eau Claire), ויסקונסין: ניהול בעיות מרושעות בשלטון המקומי, עם הפניה למאמר של ריטל ו-וובר",
+          "year": 2016,
+          "url": "https://icma.org/blog-posts/leadership-skills-managing-wicked-problems-local-government"
         }
       ],
       "post": "לבעיות חברתיות אין פתרון.\nב-1973 כתבו ריטל ו-ובר, שני מתכננים מברקלי, שבבעיה \"מרושעת\" עצם הניסוח כבר בוחר צד, ואין נקודה שבה עוצרים.\nהתובנה לא מייאשת, היא משחררת: אין פתרון, יש סבבים של שיפור.\nדרך מעשית: רושמים את הגדרת הבעיה של כל בעל עניין במילים שלו, ומסכימים מראש מה ייחשב שיפור בסבב הבא.\nבהתחדשות עירונית, דיירים, יזם ועירייה רואים שלוש בעיות שונות.\nהמטרה איננה הסכמה מלאה. המטרה היא סבב שבו כולם יודעים מה ייבדק בסופו, ומי יחליט על הסבב הבא.\nמה הבעיה שלכם שכל צד מגדיר אחרת?"
@@ -1838,6 +1935,10 @@
         {
           "text": "Arnstein, S. R. (1969). A ladder of citizen participation. Journal of the American Institute of Planners, 35(4), 216–224.",
           "url": "https://doi.org/10.1080/01944366908977225"
+        },
+        {
+          "text": "Arnstein, S. R. (2019). A ladder of citizen participation (reprint, 50th anniversary). Journal of the American Planning Association, 85(1), 24–34.",
+          "url": "https://doi.org/10.1080/01944363.2018.1559388"
         }
       ],
       "short": "ארנשטיין",
@@ -1879,9 +1980,18 @@
           "who": "מחקר מפורטוגל",
           "what": "בחן תהליכי שיתוף ומצא השתתפות היברידית ולא ליניארית",
           "year": 2025
+        },
+        {
+          "who": "מועצת העיר קובנטרי (Coventry City Council), בריטניה",
+          "what": "מסמך הסבר של העירייה שמציג את שמונת שלבי הסולם כמדריך לשאלה למי יש כוח כשמתקבלות החלטות",
+          "url": "https://coventry.gov.uk/downloads/file/36484/arnstein_ladder_of_participation"
         }
       ],
-      "post": "כנס הסברה הוא השלב השלישי מתוך שמונה.\nשרי ארנשטיין שרטטה ב-1969 סולם שמודד כמה כוח אמיתי מקבל הציבור. בתחתית: מניפולציה. באמצע: יידוע והיוועצות. למעלה: שותפות ושליטה אזרחית.\nהתובנה: השתתפות היא חלוקה של כוח, לא אירוע.\nדרך מעשית: לפני כל תהליך שיתוף, אומרים לציבור במפורש באיזה שלב בסולם הוא נמצא.\nיש לזה מחיר: הציפיות יורדות. ויש לזה רווח: האמון עולה.\nתקציב משתתף, שבו התושבים מחליטים בעצמם על חלק מהתקציב, נמצא כבר בשלב השביעי, קרוב לראש הסולם.\nבאיזה שלב נמצא תהליך השיתוף האחרון שלכם?"
+      "post": "כנס הסברה הוא השלב השלישי מתוך שמונה.\nשרי ארנשטיין שרטטה ב-1969 סולם שמודד כמה כוח אמיתי מקבל הציבור. בתחתית: מניפולציה. באמצע: יידוע והיוועצות. למעלה: שותפות ושליטה אזרחית.\nהתובנה: השתתפות היא חלוקה של כוח, לא אירוע.\nדרך מעשית: לפני כל תהליך שיתוף, אומרים לציבור במפורש באיזה שלב בסולם הוא נמצא.\nיש לזה מחיר: הציפיות יורדות. ויש לזה רווח: האמון עולה.\nתקציב משתתף, שבו התושבים מחליטים בעצמם על חלק מהתקציב, נמצא כבר בשלב השביעי, קרוב לראש הסולם.\nבאיזה שלב נמצא תהליך השיתוף האחרון שלכם?",
+      "israel": {
+        "text": "\"מדריך שיתוף ציבור בעבודת הממשלה\" של אגף ממשל וחברה במשרד ראש הממשלה (דצמבר 2017) מציג סולם שיתוף שהוא וריאציה על הסולם של ארנשטיין, מותאמת לעבודת הממשלה.",
+        "url": "https://meyda.education.gov.il/files/planning/PublicSharingGuide.pdf"
+      }
     },
     {
       "id": "cynefin",
@@ -1917,7 +2027,8 @@
           "url": "https://doi.org/10.1147/sj.423.0462"
         },
         {
-          "text": "Snowden, D. J., & Boone, M. E. (2007). A leader's framework for decision making. Harvard Business Review, 85(11), 68–76."
+          "text": "Snowden, D. J., & Boone, M. E. (2007). A leader's framework for decision making. Harvard Business Review, 85(11), 68–76.",
+          "url": "https://hbr.org/2007/11/a-leaders-framework-for-decision-making"
         }
       ],
       "short": "Cynefin",
@@ -1960,6 +2071,11 @@
           "who": "IBM Global Services",
           "what": "ניהול ידע ותכנון אסטרטגי",
           "year": 1999
+        },
+        {
+          "who": "המרכז לעתידים אסטרטגיים, ממשלת סינגפור (Centre for Strategic Futures, Singapore)",
+          "what": "Cynefin משמש ככלי להגדרת בעיות בעבודת הצפי הממשלתית, בחמישה תחומים כולל \"אי-סדר\"",
+          "url": "https://www.csf.gov.sg/our-work/our-approach/"
         }
       ],
       "post": "אותו רחוב יכול להיות ארבע בעיות שונות.\nבור בכביש הוא בעיה ברורה עם נוהל. צומת היא בעיה מסובכת, וצריך מהנדס. רחוב מסחרי שמתרוקן הוא בעיה מורכבת, ושם לומדים רק מניסוי. הצפה היא כאוס, ושם קודם מפנים.\nדייב סנודן פיתח את Cynefin ב-IBM, והשם בוולשית פירושו \"מקום שייכות\".\nהתובנה: קודם מזהים את השטח, ורק אחר כך בוחרים כלי.\nהטעות השכיחה היא להפעיל על רחוב מורכב כלי של בעיה מסובכת: תוכנית מושלמת מראש, במקום ניסוי קטן שלומדים ממנו.\nבאיזה מהחדרים נמצאת הבעיה שלכם השבוע?"
@@ -1990,10 +2106,12 @@
       "control": "איזו משימה של יצירה אפשר לתת כבר בשבוע הראשון?",
       "sources": [
         {
-          "text": "Bloom, B. S. (Ed.), Engelhart, M. D., Furst, E. J., Hill, W. H., & Krathwohl, D. R. (1956). Taxonomy of Educational Objectives, Handbook I: Cognitive Domain. David McKay."
+          "text": "Bloom, B. S. (Ed.), Engelhart, M. D., Furst, E. J., Hill, W. H., & Krathwohl, D. R. (1956). Taxonomy of Educational Objectives, Handbook I: Cognitive Domain. David McKay.",
+          "url": "https://ia803005.us.archive.org/15/items/bloometaltaxonomyofeducationalobjectives/Bloom%20et%20al%20-Taxonomy%20of%20Educational%20Objectives.pdf"
         },
         {
-          "text": "Anderson, L. W., & Krathwohl, D. R. (Eds.). (2001). A Taxonomy for Learning, Teaching, and Assessing. Longman."
+          "text": "Anderson, L. W., & Krathwohl, D. R. (Eds.). (2001). A Taxonomy for Learning, Teaching, and Assessing. Longman.",
+          "url": "https://libcat.library.tamu.edu/Record/in00001606278"
         },
         {
           "text": "Krathwohl, D. R. (2002). A revision of Bloom's taxonomy: An overview. Theory Into Practice, 41(4), 212–218.",
@@ -2052,9 +2170,18 @@
           "who": "אוניברסיטת ג׳ורג׳יה",
           "what": "הכשרת מורים, שם הופיע המשולש המוקדם ביותר שאותר",
           "year": 1972
+        },
+        {
+          "who": "המרכז למצוינות בהוראה, אוניברסיטת איווה סטייט (Iowa State University CELT)",
+          "what": "מדריך לתכנון מטרות קורס לפי הטקסונומיה המתוקנת, בשני הממדים",
+          "url": "https://www.celt.iastate.edu/teaching/effective-practice/revised-blooms-taxonomy/"
         }
       ],
-      "post": "בטקסונומיה של בלום אין פירמידה.\nהמשולש המוכר הופיע ב-1972, בחומר להכשרת מורים, ולא בספר עצמו. ב-2001 תוקנה הטקסונומיה, והיצירה עלתה לראש.\nהמחקר לא הוכיח שצריך \"לזכור\" לפני \"ליצור\". זו מפה של יכולות, לא סולם.\nדרך מעשית: בסטודיו, נותנים משימת יצירה כבר בשבוע הראשון. למשל, סקר שטח ברובע לפני ההרצאה.\nהיצירה היא הדרך להבנה, לא הפרס בסוף.\nשאלת מבחן כמו \"מה זו צפיפות?\" בודקת זיכרון. \"תכנני רחוב צפוף ונעים\" בודקת יצירה, ובדרך מלמדת גם מה זו צפיפות.\nמה הלומדים שלכם יוצרים בשבוע הראשון?"
+      "post": "בטקסונומיה של בלום אין פירמידה.\nהמשולש המוכר הופיע ב-1972, בחומר להכשרת מורים, ולא בספר עצמו. ב-2001 תוקנה הטקסונומיה, והיצירה עלתה לראש.\nהמחקר לא הוכיח שצריך \"לזכור\" לפני \"ליצור\". זו מפה של יכולות, לא סולם.\nדרך מעשית: בסטודיו, נותנים משימת יצירה כבר בשבוע הראשון. למשל, סקר שטח ברובע לפני ההרצאה.\nהיצירה היא הדרך להבנה, לא הפרס בסוף.\nשאלת מבחן כמו \"מה זו צפיפות?\" בודקת זיכרון. \"תכנני רחוב צפוף ונעים\" בודקת יצירה, ובדרך מלמדת גם מה זו צפיפות.\nמה הלומדים שלכם יוצרים בשבוע הראשון?",
+      "israel": {
+        "text": "באתר האוניברסיטה הפתוחה מתפרסם מסמך מ-2021 שממיין סוגי שאלות לפי רמות החשיבה של בלום. הוא משתמש עדיין במדרג המקורי מ-1956: ידע, הבנה, יישום.",
+        "url": "https://www.openu.ac.il/Lists/MediaServer_Documents/Thinking%20Levels%20Type%20Q%20_Blum.pdf"
+      }
     },
     {
       "id": "ikigai-kamiya",
@@ -2083,7 +2210,8 @@
           "text": "Kamiya, M. (1966). Ikigai ni tsuite [On the meaning of life]. Misuzu Shobō."
         },
         {
-          "text": "Winn, M. (2014). What's your ikigai? The View Inside Me (blog), 14 May 2014."
+          "text": "Winn, M. (2014). What's your ikigai? The View Inside Me (blog), 14 May 2014.",
+          "url": "https://theviewinside.me/what-is-your-ikigai/"
         },
         {
           "text": "Sone, T., et al. (2008). Sense of life worth living (ikigai) and mortality in Japan: Ohsaki Study. Psychosomatic Medicine, 70(6), 709–715.",
@@ -2139,6 +2267,12 @@
           "who": "מחקר אוסאקי ביפן",
           "what": "מעקב אחרי יותר מ-40 אלף מבוגרים: היעדר איקיגאי קשור לתמותה גבוהה יותר",
           "year": 2008
+        },
+        {
+          "who": "מחקר JAGES ביפן, אוקוזונו, שיבה ועמיתים (Okuzono, Shiba et al.)",
+          "what": "בקרב בני 65 ומעלה, איקיגאי נקשר לסיכון נמוך ב-31% למוגבלות תפקודית וב-36% לדמנציה במעקב של שלוש שנים",
+          "year": 2022,
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35141667/"
         }
       ],
       "post": "תרשים האיקיגאי בן ארבעת המעגלים אינו יפני.\nאת הוון שרטט יזם ספרדי ב-2011, ובלוגר החליף ב-2014 את המילה במרכז. המושג המקורי שייך לפסיכיאטרית מיאקו קמיה, שעבדה עם חולי צרעת בבידוד.\nאצלה, איקיגאי הוא התחושה שמישהו צריך אותך. אין בו מעגל של \"משלמים לי\".\nמחקר ביפן מצא שהיעדר איקיגאי קשור לתמותה גבוהה יותר.\nדרך מעשית: לא לפסול כיוון רק כי הוא לא רווחי.\nמרכז קהילתי שמחבר מבוגרים לליווי ילדים בצהריים יוצר בדיוק את זה: שני צדדים שזקוקים זה לזה.\nמי צריך אתכם השבוע?"
@@ -2169,13 +2303,16 @@
       "control": "מה היה האחוז המצטבר בפועל ב-20% הקטגוריות העליונות?",
       "sources": [
         {
-          "text": "Pareto, V. (1896). Cours d'économie politique. Rouge, Lausanne."
+          "text": "Pareto, V. (1896). Cours d'économie politique. Rouge, Lausanne.",
+          "url": "https://archive.org/details/fp-0148-1"
         },
         {
-          "text": "Juran, J. M. (1951). Quality Control Handbook. McGraw-Hill."
+          "text": "Juran, J. M. (1951). Quality Control Handbook. McGraw-Hill.",
+          "url": "https://archive.org/details/qualitycontrolha0000jmju"
         },
         {
-          "text": "Juran, J. M. (1974/1975). The non-Pareto principle; mea culpa. Quality Progress, 8(5). הדוח מתארך 1974, כמו גרסת מכון ג׳וראן; הפרסום בכתב העת: 1975."
+          "text": "Juran, J. M. (1974/1975). The non-Pareto principle; mea culpa. Quality Progress, 8(5). הדוח מתארך 1974, כמו גרסת מכון ג׳וראן; הפרסום בכתב העת: 1975.",
+          "url": "https://www.juran.com/wp-content/uploads/2021/03/The-Non-Pareto-Principle-1974.pdf"
         }
       ],
       "short": "פארטו",
@@ -2226,6 +2363,11 @@
           "who": "ג׳וזף ג׳וראן",
           "what": "בקרת איכות בתעשייה, ו\"המעטים החיוניים\"",
           "year": 1951
+        },
+        {
+          "who": "מרל הייל (Merle Hale), ג׳נרל מוטורס (General Motors)",
+          "what": "בסוף שנות ה-30 השווה את דפוס שכר המנהלים בחברה לאחד המודלים המתמטיים של פארטו, ומצא התאמה קרובה. לפי ג׳וראן, זו הייתה הפעם הראשונה שבה נחשף לעבודתו של פארטו",
+          "url": "https://www.juran.com/wp-content/uploads/2021/03/The-Non-Pareto-Principle-1974.pdf"
         }
       ],
       "post": "80/20 הוא לא חוק טבע.\nוילפרדו פארטו תיעד אי-שוויון בעושר. את \"העיקרון\" על שמו טבע ג׳וזף ג׳וראן, שכתב אחר כך בעצמו שהשם ניתן בטעות.\nהתובנה נשארת: מעט סיבות מייצרות את רוב הבעיה. אבל צריך לספור.\nדרך מעשית: מסווגים את הפניות של 3 חודשים, ממיינים ומחשבים אחוז מצטבר. אולי זה 67%, ולא 80%.\nובנפרד בודקים תקלה נדירה ומסוכנת. שכיחות אינה חומרה.\nבפניות מוקד עירוני, תאורת רחוב, פסולת ומפגעים חוזרים שוב ושוב. אבל דליפת גז אחת חשובה מכולם.\nמה האחוז האמיתי אצלכם?"
@@ -2238,7 +2380,7 @@
       "author": "פרנק דאפי; הורחב בידי סטיוארט בראנד",
       "authorEn": "Frank Duffy; extended by Stewart Brand",
       "attributedTo": "סטיוארט בראנד (Stewart Brand)",
-      "correction": "ברנד הפיץ את הרעיון, אבל דאפי זיהה קודם, בשנות ה-70, ארבע שכבות: מעטפת (כ-50 שנה), מערכות (כ-15), תפאורה (5 עד 7) וריהוט. ברנד הרחיב ב-1994 לשש.",
+      "correction": "ברנד הפיץ את הרעיון, אבל דאפי ניסח אותו קודם, מתוך תכנון משרדים. במאמר מ-1990 הוא מונה שלוש שכבות זמן: מעטפת (עד 50 שנה), מערכות (15 שנה) ותפאורה (5 שנים או פחות). ברנד הרחיב ב-1994 לשש.",
       "year": 1990,
       "context": "מחקר על ביצועי בנייני משרדים, ואחר כך הספר \"How Buildings Learn\".",
       "assumption": "בניין, וכל מערכת, הוא שכבות שמשתנות בקצבים שונים, והשכבה האיטית מגבילה את המהירה.",
@@ -2261,10 +2403,12 @@
       "control": "איזו שכבה בפרויקט שלך תצטרך להשתנות ראשונה, והאם היא כלואה בתוך שכבה איטית?",
       "sources": [
         {
-          "text": "Duffy, F. (1990). Measuring building performance. Facilities, 8(5), 17–20."
+          "text": "Duffy, F. (1990). Measuring building performance. Facilities, 8(5), 17–20.",
+          "url": "https://doi.org/10.1108/EUM0000000002112"
         },
         {
-          "text": "Brand, S. (1994). How Buildings Learn: What Happens After They're Built. Viking."
+          "text": "Brand, S. (1994). How Buildings Learn: What Happens After They're Built. Viking.",
+          "url": "https://archive.org/details/howbuildingslear00bran_0"
         }
       ],
       "short": "שכבות הגזירה",
@@ -2281,7 +2425,7 @@
         "ומאחוריו משרד",
         "שהפך לדירה"
       ],
-      "story": "פרנק דאפי תכנן משרדים, וראה שבניינים מתיישנים לא כי הקירות נשחקים, אלא כי השכבה המהירה כלואה באיטית. בשנות ה-70 זיהה ארבע שכבות. סטיוארט בראנד הרחיב לשש, וכתב על בניינים \"שלומדים\".",
+      "story": "פרנק דאפי תכנן משרדים, וראה שבניינים מתיישנים לא כי הקירות נשחקים, אלא כי השכבה המהירה כלואה באיטית. הוא תיאר בניינים בזמן, ולא רק בחומר. סטיוארט בראנד הרחיב לשש, וכתב על בניינים \"שלומדים\".",
       "graphicNote": "אורך כל פס הוא משך החיים של השכבה. ההבדל בין הפס הארוך לקצר הוא הבעיה: מה שמשתנה כל שנה אסור שיהיה מחובר למה שעומד מאה שנה.",
       "demo": {
         "title": "חנות ברחוב ראשי, 100 שנה",
@@ -2312,9 +2456,25 @@
           "who": "סטיוארט בראנד",
           "what": "מקרי בוחן של בניינים לאורך עשרות שנים",
           "year": 1994
+        },
+        {
+          "who": "סבטלנה פושקר (Svetlana Pushkar), אוניברסיטת אריאל",
+          "what": "הערכת מחזור חיים לכל אחת משש השכבות במודול בנייה ישראלי טיפוסי. הנזק הסביבתי של השכבות האיטיות (אתר, מבנה, מעטפת) נמצא גבוה מזה של השכבות המהירות",
+          "year": 2015,
+          "url": "https://cris.iucc.ac.il/en/publications/application-of-life-cycle-assessment-to-various-building-lifetime-2/"
+        },
+        {
+          "who": "האוניברסיטה הטכנולוגית של דלפט (TU Delft), חומרי הוראה בכלכלה מעגלית",
+          "what": "השכבות משמשות עיקרון תכנון לפירוק: הפרדת שכבות מאפשרת לתקן, להחליף או להתאים שכבה אחת בלי לפגוע באחרות",
+          "year": 2023,
+          "url": "https://circularityforeducators.tudelft.nl/wp-content/uploads/2023/05/05_IOANNOU_DESIGN-PRINCIPLES_TRANSCRIPT.pdf"
         }
       ],
-      "post": "בניינים לא מתיישנים כי הקירות נשחקים.\nפרנק דאפי, שתכנן משרדים, שם לב שבניין מתיישן כשהשכבה המהירה כלואה באיטית. סטיוארט בראנד הרחיב את זה לשש שכבות: אתר, מבנה, מעטפת, מערכות, חלוקת חלל ותכולה.\nהתובנה: כל שכבה משתנה בקצב אחר.\nדרך מעשית: מה שמשתנה כל שנה, כמו צנרת או ריהוט, לא יוצקים בתוך מה שעומד מאה שנה.\nבעיר, קו בניין הוא שכבת אתר, וריהוט רחוב הוא שכבת תכולה שמתאימה לניסוי.\nמטבח שהצנרת שלו יצוקה ברצפה הוא הדוגמה הקטנה ביותר: שיפוץ של שכבה מהירה דורש לשבור שכבה איטית.\nאיזו שכבה אצלכם כלואה?"
+      "post": "בניינים לא מתיישנים כי הקירות נשחקים.\nפרנק דאפי, שתכנן משרדים, שם לב שבניין מתיישן כשהשכבה המהירה כלואה באיטית. סטיוארט בראנד הרחיב את זה לשש שכבות: אתר, מבנה, מעטפת, מערכות, חלוקת חלל ותכולה.\nהתובנה: כל שכבה משתנה בקצב אחר.\nדרך מעשית: מה שמשתנה כל שנה, כמו צנרת או ריהוט, לא יוצקים בתוך מה שעומד מאה שנה.\nבעיר, קו בניין הוא שכבת אתר, וריהוט רחוב הוא שכבת תכולה שמתאימה לניסוי.\nמטבח שהצנרת שלו יצוקה ברצפה הוא הדוגמה הקטנה ביותר: שיפוץ של שכבה מהירה דורש לשבור שכבה איטית.\nאיזו שכבה אצלכם כלואה?",
+      "israel": {
+        "text": "פרויקט גמר בפקולטה לארכיטקטורה ובינוי ערים בטכניון (דימה עבדו, 2022) משתמש בשש השכבות של בראנד כבסיס לתכנון פירוק הדרגתי של מרכז כלל בירושלים.",
+        "url": "https://architecture.technion.ac.il/wp-content/uploads/2022/09/DimaAbdu_UnderDeconstruction_2022.pdf"
+      }
     },
     {
       "id": "maslow",
@@ -2341,20 +2501,23 @@
       "control": "איזה צורך \"עליון\" הופיע אצל המשתמשים שלך לפני שהבסיסי סופק?",
       "sources": [
         {
-          "text": "Maslow, A. H. (1943). A theory of human motivation. Psychological Review, 50(4), 370–396."
+          "text": "Maslow, A. H. (1943). A theory of human motivation. Psychological Review, 50(4), 370–396.",
+          "url": "https://doi.org/10.1037/h0054346"
         },
         {
           "text": "McDermid, C. D. (1960). How money motivates men. Business Horizons, 3(4), 93–100."
         },
         {
-          "text": "Wahba, M. A., & Bridwell, L. G. (1976). Maslow reconsidered. Organizational Behavior and Human Performance, 15(2), 212–240."
+          "text": "Wahba, M. A., & Bridwell, L. G. (1976). Maslow reconsidered. Organizational Behavior and Human Performance, 15(2), 212–240.",
+          "url": "https://doi.org/10.1016/0030-5073(76)90038-6"
         },
         {
           "text": "Bridgman, T., Cummings, S., & Ballard, J. (2019). Who built Maslow's pyramid? Academy of Management Learning & Education, 18(1), 81–98.",
           "url": "https://doi.org/10.5465/amle.2017.0351"
         },
         {
-          "text": "Tay, L., & Diener, E. (2011). Needs and subjective well-being around the world. Journal of Personality and Social Psychology, 101(2), 354–365."
+          "text": "Tay, L., & Diener, E. (2011). Needs and subjective well-being around the world. Journal of Personality and Social Psychology, 101(2), 354–365.",
+          "url": "https://doi.org/10.1037/a0023779"
         }
       ],
       "short": "מאסלו",
@@ -2406,6 +2569,12 @@
           "who": "טיי ודינר",
           "what": "בדקו את הצרכים בנתוני 123 מדינות",
           "year": 2011
+        },
+        {
+          "who": "מריאלה אלפונסו (Mariela A. Alfonzo), Environment and Behavior",
+          "what": "\"היררכיית צורכי ההליכה\": התאמה של מאסלו לשאלה אם אדם ילך ברגל בעיר, מהיתכנות ועד הנאה, בלי חובה לספק כל רמה במלואה",
+          "year": 2005,
+          "url": "https://doi.org/10.1177/0013916504274016"
         }
       ],
       "post": "מאסלו מעולם לא צייר פירמידה.\nהוא כתב ב-1943 על צרכים שפועלים יחד. את הפירמידה צייר ב-1960 יועץ ארגוני, צ׳רלס מקדרמיד.\nנתונים מ-123 מדינות מראים שכל צורך קשור לרווחה בעצמו. שייכות לא מחכה לתורה.\nבעיר, \"קודם תשתית, אחר כך יופי\" מצדיק דחייה של מרחב ציבורי איכותי בשכונות חלשות. ו\"אחר כך\" לא מגיע.\nדרך מעשית: מתכננים תשתית וגינה במקביל.\nאותו דבר בארגונים: עובדים מחפשים משמעות ושייכות גם כשהשכר נמוך, ולא רק אחרי שהשכר מסודר והבסיס מכוסה.\nמה נדחה אצלכם \"עד שהבסיס יסתדר\"?"
@@ -2475,17 +2644,36 @@
           "who": "דניאל כהנמן",
           "what": "המליץ על התרגיל בספר \"לחשוב מהר, לחשוב לאט\"",
           "year": 2011
+        },
+        {
+          "who": "ממשלת ניו סאות' ויילס (Digital NSW)",
+          "what": "תבנית פרה-מורטם בערכת הכלים לשירותים דיגיטליים, עם המלצה לצרף ספקנים ולחזור על התרגיל",
+          "year": 2022,
+          "url": "https://www.digital.nsw.gov.au/sites/default/files/2022-11/Template-Premortem-risk-planning.pdf"
+        },
+        {
+          "who": "מועצת פיתוח כוח האדם בבריאות הציבור בקנזס (Kansas)",
+          "what": "פרה-מורטם לרשימת נקודות כשל אפשריות בכתיבת אמנה לאחר קבלת מענק",
+          "url": "https://archive.phf.org/resourcestools/Documents/Pre_Mortem_Analysis.pdf"
+        },
+        {
+          "who": "שירות מזג האוויר האמריקני (NOAA, Warning Decision Training)",
+          "what": "מסמך פרה-מורטם בקורס תקשורת סיכונים",
+          "url": "https://webarchive.library.unt.edu/web/20121026183943/http:/www.wdtb.noaa.gov/courses/risk-comms/module_2/documents/pre-mortem.pdf"
         }
       ],
       "sources": [
         {
-          "text": "Klein, G. (2007). Performing a project premortem. Harvard Business Review, 85(9), 18–19."
+          "text": "Klein, G. (2007). Performing a project premortem. Harvard Business Review, 85(9), 18–19.",
+          "url": "https://hbr.org/2007/09/performing-a-project-premortem"
         },
         {
-          "text": "Mitchell, D. J., Russo, J. E., & Pennington, N. (1989). Back to the future: Temporal perspective in the explanation of events. Journal of Behavioral Decision Making, 2(1), 25–38."
+          "text": "Mitchell, D. J., Russo, J. E., & Pennington, N. (1989). Back to the future: Temporal perspective in the explanation of events. Journal of Behavioral Decision Making, 2(1), 25–38.",
+          "url": "https://doi.org/10.1002/bdm.3960020103"
         },
         {
-          "text": "Veinott, B., Klein, G., & Wiggins, S. (2010). Evaluating the effectiveness of the PreMortem technique on plan confidence. Proceedings of ISCRAM."
+          "text": "Veinott, B., Klein, G., & Wiggins, S. (2010). Evaluating the effectiveness of the PreMortem technique on plan confidence. Proceedings of ISCRAM.",
+          "url": "https://researchr.org/publication/VeinottKW10"
         }
       ],
       "post": "לפני שמתחילים, דמיינו שכבר נכשלתם.\nגארי קליין שם לב שבישיבות תכנון אף אחד לא רוצה להיות זה שמקלקל. מחקר מ-1989 הראה שכשמדמיינים שאירוע כבר קרה, מוצאים לו כ-30% יותר הסברים.\nהתרגיל לוקח 20 דקות: \"עברה שנה, הפרויקט נכשל. למה?\". כל אחד כותב לבד, ואז משתפים.\nהתובנה: מותר לבקר רק את מה שכבר נכשל.\nבאפליקציה הוא המודל הנגדי לתחזית לפי מחלקת ייחוס: היא אומרת בכמה תחרגו, והוא שואל למה.\nלפני השקת אפליקציה עירונית, למשל, השאלה היא: \"עברה שנה, ואף אחד לא משתמש בה. למה?\".\nמה הסיבה שאף אחד אצלכם לא אומר בקול?"
@@ -2555,6 +2743,12 @@
           "who": "חיל הנחתים האמריקאי",
           "what": "תורת \"לוחמת תמרון\" נשענה על רעיונותיו של בויד",
           "year": 1989
+        },
+        {
+          "who": "Journal of Emergency Management, דייוויד טנואי (David J. Tanui)",
+          "what": "הצעה להתאים את לולאת OODA לגופי חירום אזרחיים, כדי לצמצם עיכובים ועלויות אחרי כשלי תגובה",
+          "year": 2021,
+          "url": "https://wmpllc.org/ojs/index.php/jem/article/view/3087"
         }
       ],
       "drift": [
@@ -2571,6 +2765,10 @@
         {
           "text": "Boyd, J. R. (2018). A Discourse on Winning and Losing (G. T. Hammond, Ed.). Air University Press.",
           "url": "https://www.airuniversity.af.edu/Portals/10/AUPress/Books/B_0151_Boyd_Discourse_Winning_Losing.pdf"
+        },
+        {
+          "text": "Boyd, J. R. (1995, 28 June). The Essence of Winning and Losing [briefing slides]. John Boyd Collection (COLL 2062), Marine Corps History Division.",
+          "url": "https://www.usmcu.edu/Portals/218/HD/Digitized Collections/COLL_2062 John Boyd/COLL 2062_John Boyd_Box 7/110120  The Essence of Winning and Losing.pdf"
         }
       ],
       "post": "בויד צייר את הלולאה המפורסמת שלו רק פעם אחת.\nטייס הקרב ג׳ון בויד לא כתב ספר. הוא הציג את רעיונותיו בתדריכים ארוכים, ואת התרשים שרטט ב-1995, מלא חיצי משוב.\nהעיגול הפשוט של ארבעה שלבים מפספס את העיקר: \"כיוון\", הרגע שבו מידע חדש מתחבר לתמונת מצב.\nהתובנה: מי שמעדכן מהר, מוביל.\nדרך מעשית: בחדר מצב עירוני, מעדכנים את המפה כל 15 דקות, ולא רק פועלים.\nבלילה של סערה, 40 דיווחים על הצפה ברבע שעה מקבלים משמעות רק כשממפים אותם, ומגלים שכולם מאזור נמוך אחד.\nמה השתנה בתמונת המצב שלכם מאז ההחלטה האחרונה?"
@@ -2585,8 +2783,8 @@
       "author": "מועצת העיצוב הבריטית",
       "authorEn": "UK Design Council",
       "attributedTo": "מועצת העיצוב הבריטית כממציאה",
-      "correction": "המועצה הפיצה את התרשים ב-2005. הוא נשען על מודל של התרחבות והתכנסות שפרסם בלה בנאתי (Béla H. Bánáthy) ב-1996.",
-      "year": 2005,
+      "correction": "צוות של מועצת העיצוב בהובלת ריצ'רד אייזרמן (Richard Eisermann) בנה את התרשים ב-2003 עד 2004, והמועצה הציגה אותו מ-2004. מודל ההתרחבות וההתכנסות של בלה בנאתי (Béla H. Bánáthy) מ-1996 הוא אחד משבעה מקורות שהמועצה מונה.",
+      "year": 2004,
       "context": "מחקר של מועצת העיצוב הבריטית על תהליכי עיצוב בחברות מובילות.",
       "assumption": "צריך לפתוח לפני שסוגרים, פעמיים: פעם על הבעיה, ופעם על הפתרון.",
       "problemTypes": [
@@ -2641,6 +2839,18 @@
           "who": "מועצת העיצוב הבריטית",
           "what": "מלמדת את התהליך בתוכניות עיצוב לשירותים ציבוריים",
           "year": 2005
+        },
+        {
+          "who": "מועצת הקני (Hackney Council), לונדון",
+          "what": "צוות בריאות הציבור עבד לפי היהלום הכפול בתוכנית \"עיצוב במגזר הציבורי\" של מועצת העיצוב ואיגוד השלטון המקומי",
+          "year": 2017,
+          "url": "https://www.designcouncil.org.uk/our-work/projects-programmes/archive/article/hackney-council-using-design-principles-improve-public-services/"
+        },
+        {
+          "who": "מועצת העיצוב ואיגוד השלטון המקומי (LGA)",
+          "what": "הערכת תוכנית \"עיצוב במגזר הציבורי\" לרשויות מקומיות, שבנויה על היהלום הכפול",
+          "year": 2018,
+          "url": "https://www.designcouncil.org.uk/fileadmin/uploads/dc/Documents/Design_in_public_sector_evaluation_feb18.pdf"
         }
       ],
       "drift": [
@@ -2649,19 +2859,21 @@
           "label": "בנאתי: התרחבות והתכנסות"
         },
         {
-          "year": 2005,
+          "year": 2004,
           "label": "מועצת העיצוב: יהלום כפול"
         }
       ],
       "sources": [
         {
-          "text": "Design Council (2005). The 'Double Diamond' design process model. London: Design Council."
+          "text": "Design Council (2005). The 'Double Diamond' design process model. London: Design Council.",
+          "url": "https://www.designcouncil.org.uk/our-resources/the-double-diamond/history-of-the-double-diamond/"
         },
         {
-          "text": "Bánáthy, B. H. (1996). Designing Social Systems in a Changing World. Plenum Press."
+          "text": "Bánáthy, B. H. (1996). Designing Social Systems in a Changing World. Plenum Press.",
+          "url": "https://doi.org/10.1007/978-1-4757-9981-1"
         }
       ],
-      "post": "רוב הפרויקטים מתחילים מהיהלום השני.\nמועצת העיצוב הבריטית הפיצה ב-2005 שני יהלומים: לגלות ולהגדיר את הבעיה, ואז לפתח ולספק. הצורה נשענת על מודל של בלה בנאתי מ-1996.\nהנקודה החשובה היא האמצע: הגדרת הבעיה. בלעדיה, מפתחים פתרון לבעיה הלא נכונה.\nדרך מעשית: בחצר בית ספר, קודם תצפית בהפסקות. אולי הבעיה היא \"אין מקום למי שלא משחק כדורגל\", ולא \"צריך עוד מתקנים\".\nבניית שלושה דגמים בקנה מידה מלא מקרשים, לפני שמזמינים מתקנים, היא חלק מהיהלום השני ולא מותרות.\nהאם הגדרת הבעיה שלכם השתנתה אחרי היהלום הראשון?"
+      "post": "רוב הפרויקטים מתחילים מהיהלום השני.\nמועצת העיצוב הבריטית הציגה ב-2004 שני יהלומים: לגלות ולהגדיר את הבעיה, ואז לפתח ולספק. הצורה נשענת על מודל של בלה בנאתי מ-1996.\nהנקודה החשובה היא האמצע: הגדרת הבעיה. בלעדיה, מפתחים פתרון לבעיה הלא נכונה.\nדרך מעשית: בחצר בית ספר, קודם תצפית בהפסקות. אולי הבעיה היא \"אין מקום למי שלא משחק כדורגל\", ולא \"צריך עוד מתקנים\".\nבניית שלושה דגמים בקנה מידה מלא מקרשים, לפני שמזמינים מתקנים, היא חלק מהיהלום השני ולא מותרות.\nהאם הגדרת הבעיה שלכם השתנתה אחרי היהלום הראשון?"
     },
     {
       "id": "theory-of-change",
@@ -2728,14 +2940,33 @@
           "who": "מכון אספן",
           "what": "שולחן עגול להערכת יוזמות קהילתיות מקיפות",
           "year": 1995
+        },
+        {
+          "who": "תוכנית RISE באתיופיה הכפרית",
+          "what": "תרשים תיאוריית שינוי מפורט לשיקום קהילתי של אנשים עם סכיזופרניה",
+          "url": "https://ssir.org/articles/entry/unpacking_the_theory_of_change"
+        },
+        {
+          "who": "מכון מאיירס-ג'וינט-ברוקדייל, עבור ועדת היגוי בין-משרדית",
+          "what": "מודל לוגי שמציג את תיאוריית השינוי של מרכזי החוסן",
+          "year": 2025,
+          "url": "https://brookdale.jdc.org.il/en/publication/the-resilience-center-logic-model/"
         }
       ],
       "sources": [
         {
           "text": "Weiss, C. H. (1995). Nothing as practical as good theory. In J. P. Connell et al. (Eds.), New Approaches to Evaluating Community Initiatives. Aspen Institute."
+        },
+        {
+          "text": "Brown, M. (2020). Unpacking the Theory of Change. Stanford Social Innovation Review, Fall 2020.",
+          "url": "https://ssir.org/articles/entry/unpacking_the_theory_of_change"
         }
       ],
-      "post": "לכל חץ בתרשים צריך \"כי\".\nקרול וייס ראתה ב-1995 יוזמות קהילתיות של מיליונים שאי אפשר לדעת אם הצליחו. הסיבה: ההנחות מאחוריהן לא נכתבו.\nתיאוריית שינוי היא שרשרת: פעילות, תפוקה, תוצאה, השפעה. החוליות החלשות הן החצים, לא התיבות.\nדרך מעשית: בשתילת עצים, כותבים כל \"כי\". העצים ישרדו כי יש השקיה. יהיו יותר הולכי רגל כי צל מוריד חום. ובודקים כל אחת בנפרד.\nקרנות רבות מבקשות היום תיאוריית שינוי לפני מענק, בדיוק כדי שההנחות ייכתבו לפני שהכסף יוצא.\nאיזה \"כי\" בתוכנית שלכם אף אחד לא בדק?"
+      "post": "לכל חץ בתרשים צריך \"כי\".\nקרול וייס ראתה ב-1995 יוזמות קהילתיות של מיליונים שאי אפשר לדעת אם הצליחו. הסיבה: ההנחות מאחוריהן לא נכתבו.\nתיאוריית שינוי היא שרשרת: פעילות, תפוקה, תוצאה, השפעה. החוליות החלשות הן החצים, לא התיבות.\nדרך מעשית: בשתילת עצים, כותבים כל \"כי\". העצים ישרדו כי יש השקיה. יהיו יותר הולכי רגל כי צל מוריד חום. ובודקים כל אחת בנפרד.\nקרנות רבות מבקשות היום תיאוריית שינוי לפני מענק, בדיוק כדי שההנחות ייכתבו לפני שהכסף יוצא.\nאיזה \"כי\" בתוכנית שלכם אף אחד לא בדק?",
+      "israel": {
+        "text": "מכון מאיירס-ג'וינט-ברוקדייל בנה מודל לוגי ל\"מועדוניות 2030\", תוכניות אחר הצהריים של משרד הרווחה ומשרד החינוך לילדים בסיכון, שמציג את תיאוריית השינוי שלהן ברמת השירות.",
+        "url": "https://brookdale.jdc.org.il/en/publication/moadoniot-2030-after-school-programs-a-logic-model/"
+      }
     },
     {
       "id": "lewin",
@@ -2747,7 +2978,7 @@
       "author": "כותבי ניהול מאוחרים, על בסיס כתבי קורט לוין",
       "authorEn": "Later management writers, after Kurt Lewin",
       "attributedTo": "קורט לוין (Kurt Lewin)",
-      "correction": "לוין לא בנה מודל של שלושה שלבים. הוא כתב על שדה כוחות ושינוי קבוצתי. המודל הקווי התגבש אחרי מותו, ב-1947, בידי כותבים אחרים.",
+      "correction": "לוין כתב ב-1947 ששינוי קבוצתי מוצלח כולל שלושה היבטים: הפשרה (\"אם צריך\"), מעבר לרמה חדשה והקפאה בה. הוא לא כתב \"הקפאה מחדש\", ולא בנה מודל ניהולי קווי. המודל הקווי התגבש בספרי ניהול אחרי מותו ב-1947.",
       "year": 1947,
       "context": "פסיכולוגיה חברתית ודינמיקה קבוצתית. המאמר \"Frontiers in Group Dynamics\" יצא בשנת מותו.",
       "assumption": "שינוי הוא אירוע עם התחלה וסוף, ואחריו מצב יציב חדש.",
@@ -2763,7 +2994,7 @@
         "partial"
       ],
       "evidence": "untested",
-      "evidenceNote": "המודל בשלושה שלבים לא נבדק כמודל. מחקר היסטורי (2016) מראה שהוא לא של לוין.",
+      "evidenceNote": "המודל הקווי לא נבדק כמודל. מחקר היסטורי (2016) מראה שהוא אינו של לוין, אף שלוין כתב על שלושה היבטים של שינוי.",
       "misleading": "בארגון שמשתנה כל הזמן, אין \"הקפאה מחדש\".",
       "misuse": "להשתמש בשם של לוין כדי לתת סמכות לתוכנית שינוי פשטנית.",
       "control": "האם השינוי שלכם הוא אירוע אחד, או זרימה מתמשכת?",
@@ -2774,7 +3005,7 @@
         "נמס בבוקר, קופא בלילה",
         "ואף פעם לא נגמר"
       ],
-      "story": "לוין חקר בשנות ה-40 שינוי בהרגלים, למשל הרגלי מזון בזמן המלחמה. הוא תיאר שדה של כוחות שדוחפים ומושכים. הוא מת ב-1947. בעשורים שאחר כך, ספרי ניהול הפכו משפט אחד שלו למודל של שלושה שלבים, והשם שלו נשאר.",
+      "story": "לוין חקר בשנות ה-40 שינוי בהרגלים, למשל הרגלי מזון בזמן המלחמה. הוא תיאר שדה של כוחות שדוחפים ומושכים. הוא מת ב-1947. בעשורים שאחר כך, ספרי ניהול הפכו פסקה אחת שלו, על שלושה היבטים של שינוי, למודל קווי של שלושה שלבים, והשם שלו נשאר.",
       "graphicNote": "מה שלוין באמת צייר: קו של מצב קיים, וחצים משני הצדדים. שינוי קורה כשמחלישים את הכוחות המעכבים, ולא רק כשדוחפים חזק יותר.",
       "demo": {
         "title": "שדה הכוחות של מעבר לאיסוף פסולת מופרדת",
@@ -2800,18 +3031,28 @@
           "who": "קמינגס, ברידגמן ובראון",
           "what": "חקרו את ההיסטוריה של המודל, וזכו בפרס המאמר של השנה ב-Human Relations",
           "year": 2016
+        },
+        {
+          "who": "אתר מניעת ההתאבדות של מדינת אוהיו (Ohio)",
+          "what": "מודל השינוי של לוין בחומרי הלמידה לקואליציות קהילתיות",
+          "url": "https://dam.assets.ohio.gov/image/upload/suicideprevention.ohio.gov/forCommunities/coalitions/clr/2-The_Kurt_Lewin_Model_Of_Change.pdf"
         }
       ],
       "sources": [
         {
-          "text": "Lewin, K. (1947). Frontiers in group dynamics. Human Relations, 1(1), 5–41."
+          "text": "Lewin, K. (1947). Frontiers in group dynamics. Human Relations, 1(1), 5–41.",
+          "url": "https://doi.org/10.1177/001872674700100103"
         },
         {
           "text": "Cummings, S., Bridgman, T., & Brown, K. G. (2016). Unfreezing change as three steps: Rethinking Kurt Lewin's legacy for change management. Human Relations, 69(1), 33–60.",
           "url": "https://doi.org/10.1177/0018726715577707"
         }
       ],
-      "post": "המודל המפורסם של קורט לוין אינו של לוין.\n\"הפשרה, שינוי, הקפאה\" התגבש בספרי ניהול אחרי מותו ב-1947. מחקר מ-2016 הראה שלוין כתב על משהו אחר: שדה של כוחות דוחפים ומעכבים.\nההבדל מעשי. שלושה שלבים אומרים: להסביר, לשנות ולקבע. לוין היה אומר: להחליש קודם את הכוח המעכב.\nדוגמה: במעבר להפרדת פסולת, הבעיה היא מקום במטבח ולא חוסר הסבר.\nגם במעבר למערכת מידע חדשה, אין באמת \"הקפאה\". המערכת משתנה שוב בגרסה הבאה, והשדה של הכוחות נשאר.\nמה הכוח המעכב בשינוי שאתם מנסים להוביל?"
+      "post": "המודל המפורסם של קורט לוין אינו בדיוק של לוין.\n\"הפשרה, שינוי, הקפאה\" התגבש כמודל קווי בספרי ניהול אחרי מותו ב-1947. מחקר מ-2016 הראה שבמרכז הכתיבה של לוין עמד משהו אחר: שדה של כוחות דוחפים ומעכבים.\nההבדל מעשי. שלושה שלבים אומרים: להסביר, לשנות ולקבע. לוין היה אומר: להחליש קודם את הכוח המעכב.\nדוגמה: במעבר להפרדת פסולת, הבעיה היא מקום במטבח ולא חוסר הסבר.\nגם במעבר למערכת מידע חדשה, אין באמת \"הקפאה\". המערכת משתנה שוב בגרסה הבאה, והשדה של הכוחות נשאר.\nמה הכוח המעכב בשינוי שאתם מנסים להוביל?",
+      "israel": {
+        "text": "כתב העת \"דפים\" של מכון מופ\"ת פרסם מאמר של דוד בר-גל (David Bar-Gal) על לוין ועל מקורות פרדיגמת מחקר הפעולה שלו (גיליון 71, 2020).",
+        "url": "https://dapim.mofet.macam.ac.il/?p=10523"
+      }
     },
     {
       "id": "ostrom",
@@ -2840,7 +3081,7 @@
         "no"
       ],
       "evidence": "strong",
-      "evidenceNote": "סקירה של 91 מקרים (2010) מצאה תמיכה אמפירית טובה בעקרונות.",
+      "evidenceNote": "סקירה של 91 מחקרים על 77 מקרים (2010) מצאה תמיכה אמפירית טובה בעקרונות.",
       "misleading": "כשהמשאב גדול מדי, והמשתמשים לא מכירים זה את זה.",
       "misuse": "להעתיק את רשימת שמונה העקרונות בלי לבנות את מנגנון הפיקוח והקנסות.",
       "control": "מי קבע את הכללים של המשאב המשותף אצלכם, ומי משתמש בו?",
@@ -2875,23 +3116,41 @@
       "applied": [
         {
           "who": "קוקס, ארנולד וויאמאיור טומאס",
-          "what": "בדקו את העקרונות ב-91 מקרים",
+          "what": "בדקו את העקרונות ב-91 מחקרים",
           "year": 2010
+        },
+        {
+          "who": "עיריית בולוניה (Bologna), איטליה",
+          "what": "תקנה על שיתוף פעולה בין אזרחים לעיר בטיפול ובהתחדשות של נכסים משותפים עירוניים. מאמר ביקורתי מציב אותה בהמשך לשיח נחלת הכלל שאוסטרום חידשה",
+          "year": 2014,
+          "url": "https://ddd.uab.cat/pub/artpub/2018/258205/IB_The_post-political_meaning_of_the_concept_of_commons.pdf"
+        },
+        {
+          "who": "אונסק\"ו (UNESCO)",
+          "what": "בתי הדין של המשקים בחוף הים התיכון של ספרד, ובהם בית הדין למים של ולנסיה, נרשמו ברשימת המורשת התרבותית הבלתי מוחשית. מוסד שמנוהל בידי המשתמשים ומכריע בעל-פה",
+          "year": 2009,
+          "url": "https://ich.unesco.org/en/RL/irrigators-tribunals-of-the-spanish-mediterranean-coast-the-council-of-wise-men-of-the-plain-of-murcia-and-the-water-tribunal-of-the-plain-of-valencia-00171"
         }
       ],
       "sources": [
         {
-          "text": "Ostrom, E. (1990). Governing the Commons: The Evolution of Institutions for Collective Action. Cambridge University Press."
+          "text": "Ostrom, E. (1990). Governing the Commons: The Evolution of Institutions for Collective Action. Cambridge University Press.",
+          "url": "https://doi.org/10.1017/CBO9780511807763"
         },
         {
-          "text": "Hardin, G. (1968). The tragedy of the commons. Science, 162(3859), 1243–1248."
+          "text": "Hardin, G. (1968). The tragedy of the commons. Science, 162(3859), 1243–1248.",
+          "url": "https://doi.org/10.1126/science.162.3859.1243"
         },
         {
           "text": "Cox, M., Arnold, G., & Villamayor Tomás, S. (2010). A review of design principles for community-based natural resource management. Ecology and Society, 15(4), 38.",
           "url": "https://hdl.handle.net/10535/6613"
         }
       ],
-      "post": "טרגדיית נחלת הכלל היא לא גורל.\nב-1968 טען גארט הרדין שכל משאב משותף נהרס. אלינור אוסטרום אספה מקרים מהשטח, כמו השקיה בוולנסיה ומרעה בהרי האלפים, ומצאה קהילות שמנהלות משאבים מאות שנים.\nהיא זיהתה שמונה תנאים, ביניהם גבולות ברורים, כללים שקובעים המשתמשים, ופיקוח שלהם. סקירה של 91 מקרים תמכה בהם, והיא זכתה בנובל.\nדרך מעשית: בגינה קהילתית, מי שמשקה הוא מי שקובע את סדר ההשקיה.\nהטעות השכיחה היא להעתיק את רשימת שמונת העקרונות, בלי לבנות את מנגנון הפיקוח והקנס המדורג שמחזיק אותה.\nמי קובע את הכללים של המשאב המשותף אצלכם?"
+      "post": "טרגדיית נחלת הכלל היא לא גורל.\nב-1968 טען גארט הרדין שכל משאב משותף נהרס. אלינור אוסטרום אספה מקרים מהשטח, כמו השקיה בוולנסיה ומרעה בהרי האלפים, ומצאה קהילות שמנהלות משאבים מאות שנים.\nהיא זיהתה שמונה תנאים, ביניהם גבולות ברורים, כללים שקובעים המשתמשים, ופיקוח שלהם. סקירה של 91 מחקרים תמכה בהם, והיא זכתה בנובל.\nדרך מעשית: בגינה קהילתית, מי שמשקה הוא מי שקובע את סדר ההשקיה.\nהטעות השכיחה היא להעתיק את רשימת שמונת העקרונות, בלי לבנות את מנגנון הפיקוח והקנס המדורג שמחזיק אותה.\nמי קובע את הכללים של המשאב המשותף אצלכם?",
+      "israel": {
+        "text": "ד\"ר ראמז עיד (המכללה האקדמית כנרת ומכללת סכנין) פרסם בכתב העת מגמות (2019) מאמר על תרומתה של אוסטרום להבנת נחלת הכלל, ועל המחקר האנתרופולוגי המשווה שעליו נשענה.",
+        "url": "https://info2011.szold.org.il/PDF-Articles/megamot/108336.pdf"
+      }
     },
     {
       "id": "nudge",
@@ -2958,21 +3217,33 @@
           "who": "ממשלת בריטניה",
           "what": "הקימה את \"צוות התובנות ההתנהגותיות\" (Behavioural Insights Team)",
           "year": 2010
+        },
+        {
+          "who": "הבית הלבן, ממשל אובמה (Barack Obama)",
+          "what": "צו נשיאותי 13707, \"שימוש בתובנות ממדעי ההתנהגות כדי לשרת טוב יותר את הציבור האמריקאי\", שמיסד את צוות מדעי החברה וההתנהגות (SBST)",
+          "year": 2015,
+          "url": "https://obamawhitehouse.archives.gov/the-press-office/2015/09/15/executive-order-using-behavioral-science-insights-better-serve-american"
         }
       ],
       "sources": [
         {
-          "text": "Thaler, R. H., & Sunstein, C. R. (2008). Nudge: Improving Decisions about Health, Wealth, and Happiness. Yale University Press."
+          "text": "Thaler, R. H., & Sunstein, C. R. (2008). Nudge: Improving Decisions about Health, Wealth, and Happiness. Yale University Press.",
+          "url": "https://openlibrary.org/books/OL10319463M"
         },
         {
-          "text": "Mertens, S., et al. (2022). The effectiveness of nudging: A meta-analysis of choice architecture interventions across behavioral domains. PNAS, 119(1)."
+          "text": "Mertens, S., et al. (2022). The effectiveness of nudging: A meta-analysis of choice architecture interventions across behavioral domains. PNAS, 119(1).",
+          "url": "https://doi.org/10.1073/pnas.2107346118"
         },
         {
           "text": "Maier, M., et al. (2022). No evidence for nudging after adjusting for publication bias. PNAS, 119(31).",
           "url": "https://doi.org/10.1073/pnas.2200300119"
         }
       ],
-      "post": "ברירת המחדל היא כבר החלטה.\nריצ׳רד תאלר וקאס סנסטין הראו שאפשר לשנות התנהגות בלי לאסור ובלי לשלם, רק בסידור של הבחירה. אבל אחרי תיקון להטיית פרסום, מחקר מ-2022 לא מצא השפעה כוללת. חלק מהדחיפות עובדות, וחלק לא.\nהתובנה: אין צומת ניטרלי. כל עיצוב כבר דוחף לכיוון.\nדרך מעשית: שביל אופניים רציף מהבית לתחנה עדיף על קמפיין \"בואו לרכוב\". ומודדים אחרי חודש.\nבבניין מגורים, הזזת פח המחזור לצד המעלית היא דחיפה. השאלה היא אם היא פתרה, או רק הזיזה את הבעיה.\nמי מרוויח מברירת המחדל שבחרתם?"
+      "post": "ברירת המחדל היא כבר החלטה.\nריצ׳רד תאלר וקאס סנסטין הראו שאפשר לשנות התנהגות בלי לאסור ובלי לשלם, רק בסידור של הבחירה. אבל אחרי תיקון להטיית פרסום, מחקר מ-2022 לא מצא השפעה כוללת. חלק מהדחיפות עובדות, וחלק לא.\nהתובנה: אין צומת ניטרלי. כל עיצוב כבר דוחף לכיוון.\nדרך מעשית: שביל אופניים רציף מהבית לתחנה עדיף על קמפיין \"בואו לרכוב\". ומודדים אחרי חודש.\nבבניין מגורים, הזזת פח המחזור לצד המעלית היא דחיפה. השאלה היא אם היא פתרה, או רק הזיזה את הבעיה.\nמי מרוויח מברירת המחדל שבחרתם?",
+      "israel": {
+        "text": "המכון הישראלי לדמוקרטיה פרסם ב-2019 את \"תובנות התנהגותיות לטיוב עבודת הממשל\" (עומר זליבנסקי אדן, בשיתוף יובל פלדמן), על שילוב כלים התנהגותיים בעבודת הממשלה בישראל.",
+        "url": "https://www.idi.org.il/media/12570/behavioral-insights-for-streamlining-the-work-of-government.pdf"
+      }
     },
     {
       "id": "leverage-points",
@@ -3034,13 +3305,22 @@
           "x": "שינוי מטרת בית הספר מציונים ללמידה משנה יותר מכל תוספת שעות."
         }
       ],
-      "applied": [],
+      "applied": [
+        {
+          "who": "אנדרו סודמנט ועמיתיו (Andrew Sudmant et al.)",
+          "what": "ניתוח פעולות האקלים של העיר קלגרי (Calgary) לפי נקודות המינוף של מדוז",
+          "year": 2023,
+          "url": "https://eprints.whiterose.ac.uk/id/eprint/206806/"
+        }
+      ],
       "sources": [
         {
-          "text": "Meadows, D. (1999). Leverage Points: Places to Intervene in a System. Hartland, VT: The Sustainability Institute."
+          "text": "Meadows, D. (1999). Leverage Points: Places to Intervene in a System. Hartland, VT: The Sustainability Institute.",
+          "url": "https://donellameadows.org/archives/leverage-points-places-to-intervene-in-a-system/"
         },
         {
-          "text": "Meadows, D. H., Meadows, D. L., Randers, J., & Behrens, W. W. (1972). The Limits to Growth. Universe Books."
+          "text": "Meadows, D. H., Meadows, D. L., Randers, J., & Behrens, W. W. (1972). The Limits to Growth. Universe Books.",
+          "url": "https://www.clubofrome.org/publication/the-limits-to-growth/"
         }
       ],
       "post": "הכי קל לשנות את מה שהכי פחות משנה.\nדונלה מדוז, ממחברי \"גבולות הצמיחה\", דירגה 12 מקומות להתערבות במערכת. בתחתית: מספרים, כמו מחיר וקנס. למעלה: כללים, מטרות, והדרך שבה חושבים.\nבפקק תנועה, העלאת מחיר החניה בשקל היא נקודה חלשה. מעבר ממדד \"מכוניות לשעה\" למדד \"אנשים לשעה\" משנה את כל תכנון הרחוב.\nהסדר לא נבדק אמפירית, והוא מזמין לחשוב, לא לחשב.\nבחינוך, שינוי המטרה של בית הספר מציונים ללמידה משנה יותר מכל תוספת של שעות לימוד.\nבאיזו נקודה פועלת ההחלטה הבאה שלכם?"
@@ -3108,11 +3388,23 @@
           "who": "טויוטה",
           "what": "חלק משיטת הייצור, ומשם לארגוני בריאות כמו שירות הבריאות הבריטי",
           "year": 1978
+        },
+        {
+          "who": "משרד הבריאות של מינסוטה (Minnesota Department of Health)",
+          "what": "טופס \"5 Whys Tool\" בערכת הכלים לחקירת אירועים חריגים בבתי חולים, עם שאלת אימות: אילו הוסר שורש זה, האם האירוע היה נמנע?",
+          "url": "https://www.health.mn.gov/facilities/patientsafety/adverseevents/toolkit/docs/5whystool.pdf"
+        },
+        {
+          "who": "NHS Improvement, בריטניה",
+          "what": "כלי \"ניתוח שורש באמצעות חמש למה\", שמציין שהשיטה מתאימה לבעיה פשוטה ואינה מתאימה כטכניקה מרכזית בחקירת אירוע בטיחות במערכת מורכבת",
+          "year": 2018,
+          "url": "https://www.pslhub.org/learn/investigations-risk-management-and-legal-issues/nhs-improvement-root-cause-analysis-using-five-whys-17-january-2018-r2305"
         }
       ],
       "sources": [
         {
-          "text": "Ohno, T. (1988). Toyota Production System: Beyond Large-Scale Production. Productivity Press. (מקור יפני: 1978)"
+          "text": "Ohno, T. (1988). Toyota Production System: Beyond Large-Scale Production. Productivity Press. (מקור יפני: 1978)",
+          "url": "https://openlibrary.org/works/OL8681881W"
         },
         {
           "text": "Card, A. J. (2017). The problem with '5 whys'. BMJ Quality & Safety, 26(8), 671–677.",
@@ -3197,21 +3489,39 @@
           "who": "\"כנופיית הארבעה\" (Gamma, Helm, Johnson, Vlissides)",
           "what": "קטלוג של 23 תבניות לתכנון תוכנה",
           "year": 1994
+        },
+        {
+          "who": "בית הספר אישין (Eishin Campus School), מחוז סאיטאמה, יפן",
+          "what": "אלכסנדר תכנן את הקמפוס בשפת תבניות, אחרי שראיין מורים ותלמידים על ה\"חלומות\" שלהם לבית הספר והפך אותם לתבניות",
+          "year": 1985,
+          "url": "https://hillside.net/plop/2015/papers/proceedings/papers/iba.pdf"
+        },
+        {
+          "who": "אוניברסיטת קיאו, קמפוס שונאן פוג'יסאווה (Keio University SFC), יפן",
+          "what": "יוזמת \"קמפוס שהסטודנטים בונים\" (Student Build Campus), שבה הסטודנטים מנסחים שפת תבניות לקמפוס, בעקבות אורגון ואישין",
+          "year": 2015,
+          "url": "https://hillside.net/plop/2015/papers/proceedings/papers/iba.pdf"
         }
       ],
       "sources": [
         {
-          "text": "Alexander, C., Ishikawa, S., Silverstein, M., Jacobson, M., Fiksdahl-King, I., & Angel, S. (1977). A Pattern Language: Towns, Buildings, Construction. Oxford University Press."
+          "text": "Alexander, C., Ishikawa, S., Silverstein, M., Jacobson, M., Fiksdahl-King, I., & Angel, S. (1977). A Pattern Language: Towns, Buildings, Construction. Oxford University Press.",
+          "url": "https://archive.org/details/bwb_C0-AYE-279"
         },
         {
           "text": "Dawes, M. J., & Ostwald, M. J. (2017). Christopher Alexander's A Pattern Language: analysing, mapping and classifying the critical response. City, Territory and Architecture, 4(17).",
           "url": "https://doi.org/10.1186/s40410-017-0073-1"
         },
         {
-          "text": "Gamma, E., Helm, R., Johnson, R., & Vlissides, J. (1994). Design Patterns: Elements of Reusable Object-Oriented Software. Addison-Wesley."
+          "text": "Gamma, E., Helm, R., Johnson, R., & Vlissides, J. (1994). Design Patterns: Elements of Reusable Object-Oriented Software. Addison-Wesley.",
+          "url": "https://openlibrary.org/books/OL7408317M"
         }
       ],
-      "post": "הספר שהשפיע על מתכנתים יותר מאשר על אדריכלים.\n\"שפת התבניות\" יצא ב-1977, עם 253 תבניות מהעיר ועד החלון. כל תבנית מתארת בעיה חוזרת במרחב, את הפתרון שלה, ואת התבניות שהיא מתחברת אליהן.\nכתבו אותו שישה אנשים, ולא רק כריסטופר אלכסנדר. והוא נועד גם לתושבים, לא רק לאדריכלים.\nדווקא מתכנתים אימצו אותו: ב-1994 יצא קטלוג של תבניות תוכנה בהשראתו.\nאזהרה הוגנת: אף מחקר לא בדק אם התבניות משפרות את החוויה בפועל.\nדרך מעשית: בחצר משותפת, ספסל בשוליים עם גב לקיר הופך מעבר למקום מפגש.\nאיזו תבנית חוזרת במקום שאתם הכי אוהבים בעיר?"
+      "post": "הספר שהשפיע על מתכנתים יותר מאשר על אדריכלים.\n\"שפת התבניות\" יצא ב-1977, עם 253 תבניות מהעיר ועד החלון. כל תבנית מתארת בעיה חוזרת במרחב, את הפתרון שלה, ואת התבניות שהיא מתחברת אליהן.\nכתבו אותו שישה אנשים, ולא רק כריסטופר אלכסנדר. והוא נועד גם לתושבים, לא רק לאדריכלים.\nדווקא מתכנתים אימצו אותו: ב-1994 יצא קטלוג של תבניות תוכנה בהשראתו.\nאזהרה הוגנת: אף מחקר לא בדק אם התבניות משפרות את החוויה בפועל.\nדרך מעשית: בחצר משותפת, ספסל בשוליים עם גב לקיר הופך מעבר למקום מפגש.\nאיזו תבנית חוזרת במקום שאתם הכי אוהבים בעיר?",
+      "israel": {
+        "text": "פרויקט גמר בפקולטה לארכיטקטורה ובינוי ערים בטכניון (איה גרייב, 2021) נשען על אלכסנדר (1977), וזיהה תבניות עיצוב מקומיות בעיר העתיקה ובשכונה המזרחית של נצרת, כמו החצר הפנימית והרחוב כמקום ולא רק כמעבר.",
+        "url": "https://architecture.technion.ac.il/wp-content/uploads/sites/41/2021/09/AyaGhraieb_CustomMadeUrbanism_2021.pdf"
+      }
     }
   ],
   "knowledge": {

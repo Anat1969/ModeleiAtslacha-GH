@@ -8,6 +8,9 @@ const path = require('path');
 const ROOT = path.join(__dirname, '..');
 const DATA = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/models.json'), 'utf8'));
 const MENU = fs.readFileSync(path.join(__dirname, 'fixtures/ai-menu.js'), 'utf8');
+// הרכיבים המשותפים מ-AppOfApp: עותק מקומי, כי הסביבה לא תמיד מגיעה ל-vercel.app ול-github.io
+const SHARED = { 'cover.js': fs.readFileSync(path.join(__dirname, 'fixtures/cover.js'), 'utf8'), 'creations.js': fs.readFileSync(path.join(__dirname, 'fixtures/creations.js'), 'utf8') };
+const serveShared = (r) => { const f = r.request().url().split('/').pop(); r.fulfill({ status: 200, contentType: 'application/javascript', body: SHARED[f] || MENU }); };
 const SHOTS = process.env.SHOTS || path.join(ROOT, 'docs/shots');
 const BASE = process.argv[2] || 'http://localhost:4173/';
 let fails = 0;
@@ -32,22 +35,35 @@ async function ready(url) {
     const page = await ctx.newPage();
     const errors = [];
     page.on('pageerror', (e) => errors.push(e.message));
-    await page.route('**/appofapp-gh.vercel.app/**', (r) => r.fulfill({ status: 200, contentType: 'application/javascript', body: MENU }));
+    await page.route('**/appofapp-gh.vercel.app/**', serveShared);
+    await page.route('**/anat1969.github.io/**', serveShared);
     const go = async (hash) => { await page.goto(BASE + hash, { waitUntil: 'networkidle' }); await page.waitForTimeout(500); };
     const shot = (n) => page.screenshot({ path: path.join(SHOTS, `${name}-${n}.png`) });
     const mob = name === 'mob';
     const pane = async (id) => { if (mob) { await page.click(`[data-pane="${id}"]`); await page.waitForTimeout(250); } };
     const noHScroll = async (where) => ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `${name} ${where}: אין גלילה אופקית`);
 
-    // דף בית
+    // הכריכה (תקן cover-standard): הרכיב המשותף, ועץ המפתח כאמנות
     await go('#/');
+    await page.locator('app-cover [data-cover]').waitFor({ timeout: 8000 });
+    ok(await page.locator('app-cover [data-haiku] span').count() === 3 && await page.locator('app-cover [data-vision]').count() === 1 && await page.locator('app-cover [data-goal]').count() === 1, `${name}: כריכה: הייקו, חזון ומטרה`);
+    ok(await page.locator('app-cover .keytree .kt-leaf').count() === DATA.models.length, `${name}: אמנות הכריכה: עלה לכל מודל בעץ המפתח`);
+    if (!mob) ok(await page.evaluate(() => { const w = document.querySelector('.cover-wrap'); return w.scrollHeight <= w.clientHeight + 2; }), `${name}: הכריכה במסך אחד, בלי גלילה`);
+    await noHScroll('כריכה');
+    await page.waitForTimeout(1600);
+    await shot('cover');
+    await page.locator('app-cover [data-open]').click();
+    await page.waitForTimeout(400);
+    ok(page.url().includes('#/open'), `${name}: "פתיחה" מוביל לדף הפתיחה`);
+    // דף הפתיחה
+    await go('#/open');
     ok(await page.locator('html[dir="rtl"][lang="he"]').count() === 1, `${name}: dir=rtl ו-lang=he`);
     ok(await page.locator('ai-menu .logo').isVisible().catch(() => false) || await page.evaluate(() => !!document.querySelector('ai-menu')?.shadowRoot?.querySelector('.logo')), `${name}: כפתור הלוגו A&I בסרגל`);
     ok(!(await page.locator('header >> text=העתקת קישור').first().isVisible().catch(() => false)), `${name}: אין כפתורי פיתוח חופשיים בסרגל`);
     ok((await page.locator('h1').first().textContent()).includes('לפי הבעיה'), `${name}: כותרת דף הבית`);
     await pane('stage');
     ok(await page.locator('.dom').count() === DATA.categories.length && await page.locator('.unit-sq').count() === DATA.models.length, `${name}: מפת התחומים: ${DATA.categories.length} תחומים, ${DATA.models.length} מודלים`);
-    ok(await page.locator('.smap .sm-node').count() === 4 || mob, `${name}: מבנה האפליקציה מוסבר בדף הבית`);
+    ok(await page.locator('.smap .sm-node').count() === 6 || mob, `${name}: מבנה האפליקציה מוסבר בדף הבית`);
     await page.click('[data-tab="space"]');
     await page.waitForTimeout(900);
     ok(await page.locator('#cube .c-pt').count() === 13, `${name}: מרחב האבחון מציג 13 מצבים`);
@@ -147,6 +163,42 @@ async function ready(url) {
     await noHScroll('יומן');
     await shot('log-metric');
 
+    // יצירות: ארבעה תוצרים, שרשרת, וכתבת A4 בהרבריום לכל חדר (הרכיב המשותף)
+    const ART = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/articles.json'), 'utf8'));
+    await go('#/creations');
+    ok(await page.locator('.k-col').count() === 4 && await page.locator('.chain-row .ch-step').count() === 4, `${name}: ארבעה תוצרים ושרשרת של ארבעה שלבים`);
+    await page.locator('app-creations .ar-sheet').first().waitFor({ timeout: 10000 }).catch(() => {});
+    const sheets = await page.locator('app-creations .ar-sheet').count();
+    ok(sheets === ART.essays.length + Object.keys(ART.features).length, `${name}: כתבת A4 לכל חדר (${sheets})`);
+    ok(await page.locator('app-creations .ar-sheet[data-layout="herbarium"]').count() === sheets, `${name}: פורמט הרבריום`);
+    ok(await page.locator('app-creations .ar-sheet[data-fit="over"]').count() === 0, `${name}: אף כתבה לא גולשת מעמוד A4`);
+    await noHScroll('יצירות');
+    await shot('creations');
+    await page.locator('app-creations .ar-sheet').first().scrollIntoViewIfNeeded();
+    await page.waitForTimeout(400);
+    await shot('herbarium');
+    await go('#/articles/expiry');
+    ok(await page.locator('.genre .g-kind').textContent() === 'יצירה' && await page.locator('.lv-imagination').count() >= 1 && await page.locator('.lv-fact').count() >= 1 && await page.locator('.ft-whatif').count() === 1, `${name}: יצירה: פס סוגה, בסיס עובדתי, "מה אם" ודמיון מסומן`);
+    await go('#/articles/idea');
+    ok(await page.locator('.ft-question').count() === 1 && await page.locator('.cert-bar .on').count() === 1 && await page.locator('.ft-grew .ft-link').count() >= 1, `${name}: מאמר: שאלת מחקר, מד ודאות, ומה התפתח ממנו`);
+    await go('#/articles/method');
+    ok(await page.locator('.ft-drop').count() === 1 && await page.locator('.ft-quote cite a').count() === 1 && await page.locator('.ft-haiku').count() === 1 && await page.locator('.ft-insight').count() === 1, `${name}: מאמר: אות פתיחה, ציטוט עם מקור, תובנה והייקו`);
+    await page.click('sup.fn a >> nth=0');
+    ok(page.url().includes('#/articles/method'), `${name}: הערת שוליים לא מחליפה דף`);
+    await noHScroll('מאמר');
+    await shot('essay');
+    const fid = Object.keys(ART.features)[0];
+    if (fid) {
+      const fm = DATA.models.find((m) => m.id === fid);
+      await go(`#/library/${fm.category}/${fm.id}`);
+      await page.click('.art-cta');
+      await page.waitForTimeout(400);
+      ok(page.url().includes(`#/articles/${fid}`) && await page.locator('.ft-art svg').count() >= 1, `${name}: מכרטיס המודל לכתבה, עם שרטוט מוביל`);
+      ok(await page.locator('.ft-sources li').count() === fm.sources.length, `${name}: מקורות הכתבה הם מקורות המודל`);
+      await noHScroll('כתבה');
+      await shot('feature');
+    }
+
     // סתירה -> הבהרה
     await go('#/result?intent=tasks&cynefin=clear&agreement=no&layer=stuff&unit=person&data=yes');
     ok((await page.locator('h1').textContent()).includes('סותרות'), `${name}: סתירה מובילה לבקשת הבהרה`);
@@ -203,8 +255,8 @@ async function ready(url) {
       ok(await page.locator(`.tab[aria-current="page"] >> text=${t}`).count() === 1, `${name}: לשונית ${t} פעילה`);
     }
     await page.click('.brand');
-    await page.waitForTimeout(250);
-    ok((await page.locator('h1').first().textContent()).includes('לפי הבעיה'), `${name}: שם האפליקציה מוביל לבית`);
+    await page.waitForTimeout(400);
+    ok(page.url().endsWith('#/') && await page.locator('app-cover').count() === 1, `${name}: הלוגו ושם האפליקציה מובילים לכריכה`);
 
     if (name === 'desk') {
       const cdp = await ctx.newCDPSession(page);
@@ -218,7 +270,7 @@ async function ready(url) {
   // הפחתת תנועה
   const rm = await browser.newPage({ reducedMotion: 'reduce' });
   await rm.route('**/appofapp-gh.vercel.app/**', (r) => r.fulfill({ status: 200, contentType: 'application/javascript', body: MENU }));
-  await rm.goto(BASE + '#/', { waitUntil: 'networkidle' });
+  await rm.goto(BASE + '#/open', { waitUntil: 'networkidle' });
   const anim = await rm.evaluate(() => getComputedStyle(document.querySelector('.rise')).animationName);
   ok(anim === 'none', 'הפחתת תנועה מבטלת אנימציות');
 
