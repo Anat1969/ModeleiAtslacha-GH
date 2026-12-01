@@ -1,7 +1,7 @@
 // בונה את creations.json (תקן "יצירות" של AppOfApp) ואת השרטוטים art/<id>.svg מתוך קבצי הנתונים.
 // מקור האמת נשאר data/models.json ו-data/articles.json. אין כאן טקסט חדש: כל מילה מגיעה מהם.
 // הרצה: node tools/build-creations.mjs
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { glyph } from '../src/graphics.js';
 
 const R = new URL('..', import.meta.url);
@@ -67,5 +67,7 @@ const out = {
     ...D.models.filter((m) => A.features[m.id]).map(featureTopic),
   ],
 };
+// תמונת הכתבה (tools/render-articles.cjs), כשהיא קיימת: לפי התקן, בשדה article של הנושא
+for (const t of out.topics) if (existsSync(new URL(`creations/articles/${t.id}.jpg`, R))) t.article = `creations/articles/${t.id}.jpg`;
 writeFileSync(new URL('creations.json', R), JSON.stringify(out, null, 1));
 console.log(`creations.json: ${out.topics.length} חדרים, ${out.topics.reduce((a, t) => a + t.creations.length, 0)} יצירות. art/: ${D.models.length} שרטוטים.`);
