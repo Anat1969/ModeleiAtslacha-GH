@@ -1270,7 +1270,7 @@
         "skin"
       ],
       "evidence": "anecdotal",
-      "evidenceNote": "היל ווסטברוק בדקו SWOT ב-20 חברות תעשייה בבריטניה (1993 עד 1994). הם מצאו רשימות ארוכות וכלליות, בלי תיעדוף ובלי אימות. רק ב-3 מקרים התוצר שימש בהמשך.",
+      "evidenceNote": "היל ווסטברוק סקרו 50 חברות בתוכנית של משרד הסחר והתעשייה הבריטי. ביותר מ-20 מהן נעשה SWOT, בידי 14 חברות ייעוץ. הם מצאו רשימות ארוכות (יותר מ-40 גורמים בממוצע), כלליות, בלי תיעדוף ובלי אימות, ואף אחד לא השתמש בתוצרים בשלבים הבאים של בניית האסטרטגיה.",
       "misleading": "כשמבצעים אותו \"על הארגון\" באופן כללי, בלי החלטה מוגדרת.",
       "misuse": "סדנה שבה ממלאים ארבע משבצות ומסיימים, בלי לגזור פעולה.",
       "control": "איזו החלטה שונה בגלל הטבלה?",
@@ -1336,8 +1336,9 @@
         },
         {
           "who": "היל ווסטברוק",
-          "what": "בדקו את השימוש ב-20 חברות. רק ב-3 התוצר שימש בהמשך",
-          "year": 1994
+          "what": "סקרו 50 חברות בתוכנית ממשלתית בבריטניה. ביותר מ-20 נעשה SWOT, ובאף אחת התוצר לא שימש בהמשך",
+          "year": 1997,
+          "url": "https://ora.ox.ac.uk/objects/uuid:e44a6a9e-9537-4fb6-848c-2d20998a7ce6"
         },
         {
           "who": "משרד הפיתוח האזורי של צ׳כיה (Ministerstvo pro místní rozvoj)",
@@ -1346,7 +1347,7 @@
           "url": "https://mmr.gov.cz/getmedia/88843816-1ced-4ce7-af9b-7b75f6619f4a/SWOT-analyza-textova-cast_fin.pdf.aspx?ext=.pdf"
         }
       ],
-      "post": "כמעט אף אחד לא משתמש בתוצר של SWOT.\nבמחקר על 20 חברות בבריטניה, רק ב-3 התוצר שימש בהמשך. והמקור? לא אלברט האמפרי, אלא קבוצה במכון המחקר של סטנפורד, שבנתה תהליך השתתפותי שבו כל מנהל רשם סוגיות של היחידה שלו.\nהתובנה: SWOT בלי שאלה הוא טקס.\nדרך מעשית: מנסחים קודם החלטה של כן או לא, ורק אחר כך ממלאים עד 5 פריטים בכל משבצת.\nבעירייה, השאלה יכולה להיות \"לחדש את המרכז הקהילתי או לבנות חדש?\". הטבלה קיימת רק כדי לענות עליה, ונגמרת כשההחלטה מתקבלת.\nאיזו החלטה שלכם השתנתה בזכות טבלת SWOT?",
+      "post": "כמעט אף אחד לא משתמש בתוצר של SWOT.\nבמחקר בבריטניה, ביותר מ-20 חברות נעשה SWOT, ובאף אחת התוצר לא שימש בהמשך. והמקור? לא אלברט האמפרי, אלא קבוצה במכון המחקר של סטנפורד, שבנתה תהליך השתתפותי שבו כל מנהל רשם סוגיות של היחידה שלו.\nהתובנה: SWOT בלי שאלה הוא טקס.\nדרך מעשית: מנסחים קודם החלטה של כן או לא, ורק אחר כך ממלאים עד 5 פריטים בכל משבצת.\nבעירייה, השאלה יכולה להיות \"לחדש את המרכז הקהילתי או לבנות חדש?\". הטבלה קיימת רק כדי לענות עליה, ונגמרת כשההחלטה מתקבלת.\nאיזו החלטה שלכם השתנתה בזכות טבלת SWOT?",
       "israel": {
         "text": "התוכנית האסטרטגית של עיריית תל אביב-יפו (חזון העיר, 2017) כללה ניתוח SWOT של מצב העיר, דרך ארבע עדשות הערכים של התוכנית, ושילבה ממצאים מסדנאות בעלי עניין.",
         "url": "https://www.tel-aviv.gov.il/Residents/Development/DocLib1/City%20Vision%202017.pdf"
@@ -1466,6 +1467,10 @@
         {
           "text": "Christensen, C. M., Hall, T., Dillon, K., & Duncan, D. S. (2016). Know your customers' \"jobs to be done\". Harvard Business Review, 94(9), 54–62.",
           "url": "https://hbr.org/2016/09/know-your-customers-jobs-to-be-done"
+        },
+        {
+          "text": "Queensland Government (2022). Digital Service Standard: Understand user needs (עיבוד של התקן האוסטרלי).",
+          "url": "https://www.forgov.qld.gov.au/information-and-communication-technology/qgea-policies-standards-and-guidelines/digital-service-standard/understand-user-needs"
         }
       ],
       "short": "JTBD",
@@ -1520,7 +1525,7 @@
         },
         {
           "who": "סוכנות הטרנספורמציה הדיגיטלית של ממשלת אוסטרליה (Digital Transformation Agency)",
-          "what": "תקן השירות הדיגיטלי, קריטריון 1, שואל מהי \"העבודה\" שאנשים מנסים להשלים ומבקש לנסח אותה במילים של המשתמשים",
+          "what": "תקן השירות הדיגיטלי (הגרסה הראשונה), קריטריון 1 \"הבנת צורכי המשתמשים\": שואל מהי \"העבודה\" שאנשים מנסים להשלים, ומבקש לנסח אותה במילים של המשתמשים ולא במונחים ממשלתיים",
           "url": "https://dta.gov.au/help-and-advice/digital-service-standard/digital-service-standard-criteria/1-understand-user-needs"
         }
       ],
@@ -3395,10 +3400,10 @@
           "url": "https://www.health.mn.gov/facilities/patientsafety/adverseevents/toolkit/docs/5whystool.pdf"
         },
         {
-          "who": "NHS Improvement, בריטניה",
-          "what": "כלי \"ניתוח שורש באמצעות חמש למה\", שמציין שהשיטה מתאימה לבעיה פשוטה ואינה מתאימה כטכניקה מרכזית בחקירת אירוע בטיחות במערכת מורכבת",
+          "who": "NHS England ו-NHS Improvement, בריטניה (ספריית הכלים QSIR)",
+          "what": "כלי \"חמש למה לבחינת בעיה פשוטה\": מתאים לבחינה שטחית של בעיה פשוטה, ואינו מתאים כטכניקה מרכזית בחקירת אירוע בטיחות במערכת מורכבת",
           "year": 2018,
-          "url": "https://www.pslhub.org/learn/investigations-risk-management-and-legal-issues/nhs-improvement-root-cause-analysis-using-five-whys-17-january-2018-r2305"
+          "url": "https://aqua.nhs.uk/wp-content/uploads/2023/07/qsir-using-five-whys-to-review-a-simple-problem.pdf"
         }
       ],
       "sources": [
