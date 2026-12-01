@@ -2,7 +2,7 @@
 // כל דף הוא קומפוזיציה בגובה המסך: מוקד גרפי אחד, וטורי צד. בנייד: לשוניות במקום גלילה.
 import { match, findModel, labelOf, titleOf, QUESTION_KEYS, suggest, compareSuggestion } from './matcher.js';
 import { attachVoice } from './voice.js';
-import { glyph, driftChart, optionGlyph, DiagnosisCube, EV_COLOR } from './graphics.js';
+import { glyph, driftChart, evidenceChart, optionGlyph, DiagnosisCube, EV_COLOR } from './graphics.js';
 let demoTimer = null;
 
 const LOG_KEY = 'matcher.log.v1';
@@ -11,6 +11,7 @@ const SUG_KEY = 'matcher.sugg.v1'; // ההצעה האחרונה שהוחלה: ה
 const DAY = 864e5;
 const app = document.getElementById('app');
 let DATA = null;
+let ART = null; // data/articles.json: דף הכניסה, מאמרים וכתבות
 
 // ---------- טקסט עשיר: **מודגש**, ==תובנה==, מספרים אוטומטיים, לועזית משנית ----------
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -144,11 +145,12 @@ function domainsConclusion() {
 function structureMap(current) {
   const node = (id, t, h) => `<a class="sm-node ${current === id ? 'on' : ''}" href="${h}">${esc(t)}</a>`;
   return `<div class="smap">
-    <div class="sm-row">${node('home', 'בית', '#/')}</div>
+    <div class="sm-row">${node('cover', 'כריכה', '#/')}<span class="sm-arrow">←</span>${node('home', 'פתיחה', '#/open')}</div>
     <div class="sm-branches">
       <div class="sm-br"><span class="num sm-n">1</span>${node('diagnose', 'אבחון', href('diagnose', { step: 0 }))}<span class="sm-arrow">←</span><span class="sm-leaf">תוצאה</span></div>
       <div class="sm-br"><span class="num sm-n">2</span>${node('library', 'ספרייה', href('library'))}<span class="sm-arrow">←</span><span class="sm-leaf">תחום</span><span class="sm-arrow">←</span><span class="sm-leaf">מודל</span></div>
-      <div class="sm-br"><span class="num sm-n">3</span>${node('log', 'יומן', href('log'))}</div>
+      <div class="sm-br"><span class="num sm-n">3</span>${node('creations', 'יצירות', href('creations'))}<span class="sm-arrow">←</span><span class="sm-leaf">כתבה, מאמר, מסה, יצירה</span></div>
+      <div class="sm-br"><span class="num sm-n">4</span>${node('log', 'יומן', href('log'))}</div>
     </div>
     <div class="sm-cols" aria-label="מבנה כל דף"><span><b class="num">1</b> היכרות<small>ימין: מה זה</small></span><span><b class="num">2</b> הבנה<small>מרכז: הגרפיקה</small></span><span><b class="num">3</b> יישום<small>שמאל: מה עושים</small></span></div>
   </div>`;
@@ -292,7 +294,7 @@ function diagnose(params) {
     const illo = m ? `<figure class="q-fig"><div class="q-fig-g">${glyph(m)}</div><figcaption><strong>${esc(m.name)}</strong><span class="src">${esc(m.author)}, ${m.year || ''}. שרטוט מוסבר.</span><a class="press btn btn-quiet" href="${href('model/' + m.id)}">לכרטיס המקור</a></figcaption></figure>` : '';
     body = key === 'layer' ? `<div class="layer-wrap">${opts}${isoStack(answers.layer, answers)}</div>` : opts + illo;
   }
-  return `<div class="layout lay-diag">${keyPath(answers, step)}<aside class="q-head">${crumbs([['בית', '#/'], ['אבחון', null]])}${head}${nav}</aside><section class="q-body scroll-in">${body}</section></div>`;
+  return `<div class="layout lay-diag">${keyPath(answers, step)}<aside class="q-head">${crumbs([['פתיחה', '#/open'], ['אבחון', null]])}${head}${nav}</aside><section class="q-body scroll-in">${body}</section></div>`;
 }
 
 // ---------- תוצאה ----------
@@ -363,7 +365,7 @@ function sugAgreement(entry, answers) {
 function result(params) {
   const answers = answersFrom(params);
   const r = match(DATA, answers);
-  const base = crumbs([['בית', '#/'], ['אבחון', href('diagnose', { ...answers, step: 0 })], ['תוצאה', null]]);
+  const base = crumbs([['פתיחה', '#/open'], ['אבחון', href('diagnose', { ...answers, step: 0 })], ['תוצאה', null]]);
   const plain = (inner) => `<div class="layout lay-plain">${base}${inner}</div>`;
 
   if (r.status === 'incomplete') {
@@ -482,7 +484,7 @@ function modelCard(m, i = 0) {
 
 function libraryHome(params) {
   const dc = domainsConclusion();
-  const intro = `${zone(1, 'מה יש כאן')}${crumbs([['בית', '#/'], ['ספרייה', null]])}
+  const intro = `${zone(1, 'מה יש כאן')}${crumbs([['פתיחה', '#/open'], ['ספרייה', null]])}
     <h1 class="page-title">${DATA.models.length} מודלים, ${DATA.categories.length} תחומי ידע.</h1>
     <p class="lead">${lines(`בחרי תחום, ואחריו מודל. בכל מודל: **היכרות**, **הבנה** ו**יישום**, ובסוף המקורות.`)}</p>
     <div class="tone tone-insight"><h4>התובנה</h4><p>${lines(`==${dc.most.c.name}: הכי הרבה מודלים.== הם נולדו מבעיות של עיר ומדיניות, ולא מעסקים.`)}</p></div>
@@ -508,7 +510,7 @@ function libraryHome(params) {
 function categoryPage(c, params) {
   const ms = modelsIn(c.id);
   const levels = Object.keys(DATA.meta.evidenceLevels);
-  const intro = `${zone(1, 'התחום')}${crumbs([['בית', '#/'], ['ספרייה', href('library')], [c.name, null]])}
+  const intro = `${zone(1, 'התחום')}${crumbs([['פתיחה', '#/open'], ['ספרייה', href('library')], [c.name, null]])}
     <h1 class="page-title">${esc(c.name)}</h1>
     <p class="cat-ins">${rich('==' + c.insight + '==')}</p>
     <p class="small">${lines(c.why)}</p>
@@ -543,6 +545,7 @@ function modelPage(m, params) {
   </div>`;
 
   const know = `${zone(1, 'היכרות')}
+    ${featureOf(m.id) ? `<a class="press art-cta" href="${articleHref(m.id)}"><span class="label">הכתבה על המודל</span><strong>${esc(featureOf(m.id).title)}</strong></a>` : ''}
     <h2 class="sub">הגדרה</h2><p class="def big">${rich(m.definition)}</p>
     <h2 class="sub">תובנה</h2><p class="ins big">${rich('==' + m.insight + '==')}</p>
     <h2 class="sub">שיר</h2><p class="haiku">${m.haiku.map((l) => `<span class="line">${esc(l)}</span>`).join('')}</p>
@@ -576,7 +579,7 @@ function modelPage(m, params) {
     <details class="sources-d"><summary><span class="label">מקורות (${m.sources.length})</span></summary>
       <ol class="sources">${m.sources.map((s) => `<li>${esc(s.text)}${s.url ? ` <a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.url.replace('https://', ''))}</a>` : ''}</li>`).join('')}</ol><p class="src">${esc(DATA.meta.sourcesNotice)}</p></details>`;
 
-  const head = `<div class="mhead">${crumbs([['בית', '#/'], ['ספרייה', href('library')], [c.name, catHref(c)], [m.name, null]])}
+  const head = `<div class="mhead">${crumbs([['פתיחה', '#/open'], ['ספרייה', href('library')], [c.name, catHref(c)], [m.name, null]])}
     <div class="mtitle"><h1 class="page-title">${esc(m.name)} <span class="latin">${esc(m.nameEn)}</span></h1>
     <div class="pager"><a class="icon-btn" href="${modelHref(prev)}" aria-label="הקודם בתחום: ${esc(prev.name)}" title="${esc(prev.name)}">›</a><span class="num">${idx + 1}/${ms.length}</span><a class="icon-btn" href="${modelHref(next)}" aria-label="הבא בתחום: ${esc(next.name)}" title="${esc(next.name)}">‹</a></div></div>${facts}</div>`;
   return `<div class="model-wrap">${head}${layout('lay-model', [
@@ -594,6 +597,176 @@ function library(parts, params) {
   const m = DATA.models.find((x) => x.id === parts[2] && x.category === c.id);
   if (!m) return `<div class="layout lay-plain"><div class="card empty"><h1 class="page-title">המודל לא נמצא.</h1><a class="press btn btn-main" href="${catHref(c)}">לתחום</a></div></div>`;
   return modelPage(m, params);
+}
+
+// ---------- שכבת ידע מוזיאלית: דף כניסה, כתבות ומאמרים (סעיף 7 בסקיל העיצוב) ----------
+// התוכן ב-data/articles.json. עובדות המודלים נשארות ב-models.json, והמספרים מחושבים מהם.
+function fillNums(t) {
+  const n = { models: DATA.models.length, wrong: DATA.models.filter((m) => m.attributedTo).length, states: DATA.states.length, conflicts: (DATA.contradictions || []).length, cats: DATA.categories.length };
+  return String(t ?? '').replace(/\{(\w+)\}/g, (s, k) => (k in n ? n[k] : s));
+}
+// הערות שוליים מטופלות לפני הטקסט העשיר, כדי שעיצוב המספרים לא יפרק את [1]
+const footRich = (t) => fillNums(t).split(/\s*\[(\d+)\]/).map((part, i) => (i % 2 ? `<sup class="fn"><a href="#fn-${part}" data-fn="${part}">${part}</a></sup>` : rich(part))).join('');
+const featureOf = (id) => ART?.features?.[id];
+const articleHref = (id) => href(`articles/${id}`);
+const linkTo = (to) => (to.startsWith('model:') ? (featureOf(to.slice(6)) ? articleHref(to.slice(6)) : modelHref(findModel(DATA, to.slice(6)))) : to);
+const linkName = (to) => {
+  if (to.startsWith('model:')) { const m = findModel(DATA, to.slice(6)); return m ? m.name : ''; }
+  const e = ART.essays.find((x) => `#/articles/${x.id}` === to);
+  return e ? e.title : to === '#/log' ? 'היומן' : '';
+};
+
+// עץ המפתח: חמש רמות של פיצול, ובקצה עלה לכל מודל בצבע רמת הראיות שלו. נמשך מלמעלה למטה.
+function keyTree({ labels = true } = {}) {
+  const W = 640, H = 330, levels = 5, top = 26, stepY = 56;
+  const order = { strong: 0, partial: 1, anecdotal: 2, untested: 3 };
+  const ms = DATA.models.slice().sort((a, b) => order[a.evidence] - order[b.evidence] || a.category.localeCompare(b.category));
+  let b = '', d = 0;
+  const branch = (x, y, lvl, span) => {
+    if (lvl === levels) return;
+    const ny = y + stepY, dx = span / 4;
+    [x + dx, x - dx].forEach((nx) => {
+      b += `<path class="kt-br draw" style="--d:${lvl * 260 + (d++ % 7) * 25}ms" d="M${x} ${y} C ${x} ${y + stepY * 0.55}, ${nx} ${ny - stepY * 0.55}, ${nx} ${ny}"/>`;
+      branch(nx, ny, lvl + 1, span / 2);
+    });
+  };
+  // העץ בשטח משמאל, והשאלות בשוליים מימין, כדי שטקסט לא יעלה על ענף
+  const L = 16, R = labels ? W - 150 : W - 16, span = R - L, cx = (L + R) / 2;
+  b += `<circle class="kt-root" cx="${cx}" cy="${top}" r="6"/>`;
+  branch(cx, top, 0, span);
+  const leafY = top + levels * stepY, slots = 2 ** levels;
+  const tip = (i) => { let x = cx, dx = span / 4; for (let l = levels - 1; l >= 0; l--) { x += ((i >> l) & 1 ? -1 : 1) * dx; dx /= 2; } return x; };
+  ms.forEach((m, k) => {
+    const x = tip(Math.floor((k * slots) / ms.length));
+    b += `<a href="${modelHref(m)}" class="kt-leaf"><circle class="pop" style="--d:${1400 + k * 40}ms;fill:${EV_COLOR[m.evidence]}" cx="${x}" cy="${leafY + 12}" r="7"><title>${esc(m.name)}: ${esc(DATA.meta.evidenceLevels[m.evidence].label)}</title></circle></a>`;
+  });
+  if (labels) DATA.questions.slice(0, levels).forEach((q, i) => { const y = top + (i + 1) * stepY; b += `<line class="kt-rule" x1="${R + 8}" y1="${y}" x2="${W - 2}" y2="${y}"/><text class="kt-q" x="${W - 2}" y="${y - 6}" direction="rtl" text-anchor="start">${i + 1} ${esc(q.title)}</text>`; });
+  return `<svg class="keytree" viewBox="0 0 ${W} ${H}" role="img" aria-label="מפתח זיהוי: חמש שאלות מפצלות את הדרך עד ${ms.length} מודלים">${b}</svg>`;
+}
+
+// הכריכה: הרכיב המשותף <app-cover> (תקן cover-standard ב-AppOfApp). כאן רק התוכן (cover.json) והאמנות: עץ המפתח.
+function coverPage() {
+  const art = `<div slot="art" class="cover-art">${ART ? keyTree() : ''}<div class="cover-legend">${legendEv()}<span class="src">${esc(ART?.entry?.treeNote || '')}</span></div></div>`;
+  return `<div class="cover-wrap"><app-cover src="./cover.json">${art}</app-cover></div>`;
+}
+
+// תמונה מובילה: שרטוט מוסבר שנבנה בקוד (סעיף 7.3: בלי צילום מתאים, איור SVG ברוח ה-DNA). הפריסה מתחלפת בין כתבות.
+function heroFor(item, m, i) {
+  if (!m && String(item.hero).startsWith('model:')) { const hm = findModel(DATA, item.hero.slice(6)); return { layout: 'strip', fig: `<div class="ft-art">${glyph(hm)}</div>`, cap: `שרטוט מוסבר של ${hm.name}, שממנו יוצא התוצר` }; }
+  if (!m) {
+    const fig = item.hero === 'drift' ? driftChart(DATA.models) : item.hero === 'evidence' ? evidenceChart(DATA) : keyTree();
+    const cap = item.hero === 'drift' ? DATA.meta.driftTitle : item.hero === 'evidence' ? 'כל ריבוע הוא מודל, בצבע רמת הראיות שלו.' : ART.entry.treeNote;
+    return { layout: 'strip', fig: `<div class="ft-art">${fig}</div>`, cap: `${cap} · נבנה בקוד מתוך קובץ המודלים` };
+  }
+  const layouts = ART.meta.layouts, layout = layouts[i % layouts.length];
+  const cap = `שרטוט מוסבר של ${m.name}, נבנה בקוד לפי המקור: ${m.author}${m.year ? `, ${m.year}` : ''}`;
+  if (layout === 'collage') {
+    const side = m.drift ? driftChart([m]) : evidenceChart({ meta: DATA.meta, models: DATA.models.filter((x) => x.category === m.category) });
+    return { layout, fig: `<div class="ft-collage"><div class="ft-art c1">${glyph(m)}</div><div class="ft-art c2">${side}</div><div class="ft-art c3 ft-facts"><span class="label">ראיות</span>${evidence(m.evidence)}<span class="label">תחום</span><strong>${esc(catOf(m.category).name)}</strong></div></div>`, cap: `${cap}. ${m.drift ? 'לצדו: מהרעיון לתרשים.' : 'לצדו: המודלים בתחום לפי ראיות.'}` };
+  }
+  return { layout, fig: `<div class="ft-art">${glyph(m)}</div>`, cap };
+}
+
+// ארבעה תוצרים, ארבעה מנגנוני חשיבה (הסקיל anat-outputs): פס סוגה, רמות ידע גלויות, ו"התפתח מ".
+const KINDS = {
+  'כתבה': { verb: 'מספרת', mech: 'תחקיר', time: '5 דקות קריאה' },
+  'מאמר': { verb: 'מכריע', mech: 'ניתוח', time: '7 דקות קריאה' },
+  'מסה': { verb: 'שואלת', mech: 'חקירה רעיונית', time: '5 דקות קריאה' },
+  'יצירה': { verb: 'ממציאה', mech: 'דמיון מבוסס', time: 'דקה של קריאה' },
+};
+const LEVELS = { fact: 'עובדה', interpretation: 'פרשנות', hypothesis: 'השערה', imagination: 'דמיון' };
+const outputOf = (id) => ART.essays.find((e) => e.id === id) || (featureOf(id) && { ...featureOf(id), kind: 'כתבה', id });
+const kindOf = (id) => outputOf(id)?.kind;
+
+function articleView(id) {
+  const essay = ART.essays.find((x) => x.id === id);
+  const m = essay ? null : findModel(DATA, id);
+  const f = essay || featureOf(id);
+  if (!f) return null;
+  const kind = essay ? essay.kind : 'כתבה';
+  const all = [...ART.essays.map((x) => x.id), ...DATA.models.filter((x) => featureOf(x.id)).map((x) => x.id)];
+  const idx = all.indexOf(id), prev = all[(idx - 1 + all.length) % all.length], next = all[(idx + 1) % all.length];
+  const title = (x) => outputOf(x).title;
+  const c = m && catOf(m.category);
+  const hero = heroFor(f, m, DATA.models.indexOf(m));
+  const K = KINDS[kind];
+  const from = f.derivedFrom && outputOf(f.derivedFrom);
+  const band = `<div class="genre"><span class="g-kind">${esc(kind)}</span><span>${esc(K.verb)} · ${esc(K.mech)}</span><span>למתכננים, לאדריכלים ולאנשי ציבור</span><span>${esc(K.time)}</span>${from ? `<a href="${articleHref(f.derivedFrom)}">התפתח מ${esc(from.kind === 'מאמר' ? 'מאמר' : from.kind === 'מסה' ? 'מסה' : from.kind === 'יצירה' ? 'יצירה' : 'כתבה')}: ${esc(from.title)}</a>` : ''}</div>`;
+  const head = `<header class="ft-head">${band}<div class="ft-kicker">${esc(f.kicker)}</div><h1 class="ft-title">${rich(f.title)}</h1><p class="ft-deck">${rich(f.deck)}</p></header>`;
+  const figure = `<figure class="ft-fig">${hero.fig}<figcaption class="ft-caption">${esc(hero.cap)}</figcaption></figure>`;
+  const top = hero.layout === 'split' ? `<div class="ft-split">${head}${figure}</div>` : hero.layout === 'wide' ? `${figure}${head}` : `${head}${figure}`;
+
+  const q = f.quote;
+  const quote = q ? `<blockquote class="ft-quote"><p>"${esc(q.he.replace(/^"|"$/g, ''))}"</p><p class="ft-orig" lang="en" dir="ltr">“${esc(q.orig)}”</p><cite>${rich(q.by)}, <i>${esc(q.work)}</i>${q.year ? `, ${q.year}` : ''}${q.url ? ` · <a href="${esc(q.url)}" target="_blank" rel="noopener">המקור</a>` : ''}</cite></blockquote>` : '';
+  const pull = f.pull ? `<p class="ft-pull">${rich(f.pull)}</p>` : '';
+  const body = f.blocks
+    ? f.blocks.map((b, i) => `<p class="ft-p lv lv-${b.level} ${i === 0 ? 'ft-drop' : ''}"><span class="lv-tag">${LEVELS[b.level]}</span>${footRich(b.text)}</p>${i === 1 && f.whatIf ? `<aside class="ft-whatif"><span class="label">המהלך</span><p>${rich(f.whatIf)}</p></aside>` : ''}`).join('')
+    : f.body.map((p, i) => `<p class="ft-p ${i === 0 ? 'ft-drop' : ''}">${footRich(p)}</p>${i === 1 ? pull : ''}${i === 2 ? quote : ''}`).join('');
+  const question = f.question ? `<aside class="ft-question"><span class="label">${kind === 'מאמר' ? 'שאלת המחקר' : 'השאלה החדשה'}</span><p>${rich(f.question)}</p></aside>` : '';
+  const certainty = f.certainty ? `<aside class="ft-certainty" data-c="${esc(f.certainty)}"><span class="label">מד ודאות</span><div class="cert-bar">${['לא מוכרע', 'סביר', 'מבוסס'].map((x) => `<span class="${x === f.certainty ? 'on' : ''}">${esc(x)}</span>`).join('')}</div><p class="small">${rich(f.limits || '')}</p></aside>` : '';
+  const links = (f.links || (f.link ? [f.link] : [])).filter((l) => l && l.to);
+  const norm = (to) => (to.includes(':') || to.startsWith('#') ? to : 'model:' + to);
+  const linksHtml = links.length ? `<section class="ft-links" aria-label="חיבורים"><h2 class="label">חיבורים</h2>${links.map((l) => `<a class="press ft-link" href="${linkTo(norm(l.to))}"><span class="ft-link-to">${esc(linkName(norm(l.to)))}</span><span><b>הכלל:</b> ${rich(l.rule)}</span><span class="ft-link-insight"><b>התובנה:</b> ${rich('==' + l.insight + '==')}</span><span><b>מה עושים:</b> ${rich(l.action)}</span></a>`).join('')}</section>` : '';
+  const children = ART.essays.filter((e) => e.derivedFrom === id);
+  const grew = children.length ? `<section class="ft-grew"><h2 class="label">ממנו התפתח</h2>${children.map((e) => `<a class="press ft-link" href="${articleHref(e.id)}"><span class="ft-link-to">${esc(e.kind)}: ${esc(e.title)}</span><span class="small">${esc(e.deck)}</span></a>`).join('')}</section>` : '';
+
+  let applied = '';
+  if (m) {
+    const ap = m.applied || [];
+    applied = `<section class="ft-applied"><h2 class="label">מי יישם</h2>${ap.length ? `<ul class="applied">${ap.map((a) => `<li><span class="num ap-y">${a.year || ''}</span><span><strong>${esc(a.who)}</strong><br><span class="small">${esc(a.what)}</span>${a.url ? ` <a class="src" href="${esc(a.url)}" target="_blank" rel="noopener">מקור</a>` : ''}</span></li>`).join('')}</ul>` : '<p class="small muted">לא נמצא יישום מתועד.</p>'}
+      ${m.israel ? `<div class="tone tone-solution"><h4>בישראל</h4><p>${rich(m.israel.text)}${m.israel.url ? ` <a class="src" href="${esc(m.israel.url)}" target="_blank" rel="noopener">מקור</a>` : ''}</p></div>` : ''}</section>`;
+  }
+  const post = m ? `<div class="post ft-post"><span class="label">פוסט מוכן לשיתוף</span><p class="post-t">${m.post.split('\n').map((l) => `<span class="line">${esc(l)}</span>`).join('')}</p><div class="row"><button class="press btn btn-quiet" data-copy="post">העתקת הפוסט</button><span class="saved copied" aria-live="polite">הועתק</span></div></div>` : '';
+  const sources = f.sources || (m ? m.sources : []);
+  const crumb = m ? [['פתיחה', '#/open'], ['יצירות', href('creations')], [c.name, href('creations')], [m.name, null]] : [['פתיחה', '#/open'], ['יצירות', href('creations')], [f.title, null]];
+
+  return `<article class="ft ft-${hero.layout} ${m ? 'ft-story' : 'ft-essay'}" dir="rtl">
+    ${crumbs(crumb)}
+    ${top}
+    <div class="ft-col">
+      ${kind === 'מאמר' ? question : ''}
+      ${body}
+      ${kind !== 'מאמר' ? question : ''}
+      ${certainty}
+      ${f.insight ? `<aside class="ft-insight"><span class="label">תובנה</span><p>${rich('==' + f.insight + '==')}</p></aside>` : ''}
+      ${f.haiku ? `<aside class="ft-haiku" aria-label="הייקו">${f.haiku.lines.map((l) => `<span>${esc(l)}</span>`).join('')}<small>${rich(f.haiku.note)}</small></aside>` : ''}
+      ${applied}
+      ${linksHtml}
+      ${grew}
+      ${post}
+      ${m ? `<a class="press btn" href="${modelHref(m)}">לכרטיס המודל: היכרות, הבנה ויישום</a>` : ''}
+      <section class="ft-sources"><h2 class="label">מקורות וקרדיטים</h2><ol>${sources.map((s, i) => `<li id="fn-${i + 1}">${esc(s.text)}${s.url ? ` <a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.url.replace(/^https?:\/\//, ''))}</a>` : ''}</li>`).join('')}</ol>
+        <p class="src">התמונה המובילה: ${esc(hero.cap)}.${q ? ` הציטוט: ${esc(q.by.replace(/\s*\(.*\)/, ''))}, ${q.year || ''}, בתרגום חופשי.` : ''}</p></section>
+      <nav class="ft-pager"><a class="press btn btn-quiet" href="${articleHref(prev)}">› ${esc(title(prev))}</a><span class="num">${idx + 1}/${all.length}</span><a class="press btn btn-quiet" href="${articleHref(next)}">${esc(title(next))} ‹</a></nav>
+    </div>
+  </article>`;
+}
+
+// דף היצירות: ארבעה תוצרים ושרשרת אחת, ואחריהם הרכיב המשותף <app-creations> (כתבת A4 בפורמט הרבריום לכל נושא)
+function creationsPage() {
+  const nFeat = DATA.models.filter((m) => featureOf(m.id)).length;
+  // השרשרת: מהיצירה אחורה, עד הכתבה
+  const tail = ART.essays.find((e) => e.kind === 'יצירה' && kindOf(e.derivedFrom) === 'מסה' && kindOf(outputOf(e.derivedFrom).derivedFrom) === 'מאמר');
+  const chain = [];
+  for (let x = tail; x; x = x.derivedFrom ? outputOf(x.derivedFrom) : null) chain.unshift(x);
+  const col = (k) => {
+    const items = k === 'כתבה' ? chain.filter((x) => x.kind === 'כתבה').concat(DATA.models.filter((m) => featureOf(m.id) && !chain.some((c) => c.id === m.id)).slice(0, 2).map((m) => outputOf(m.id))) : ART.essays.filter((e) => e.kind === k);
+    return `<div class="k-col"><div class="k-head"><strong>${esc(k)}</strong><span class="small">${esc(KINDS[k].verb)} · ${esc(KINDS[k].mech)}</span></div>
+      ${items.map((x) => `<a class="press k-item ${chain.some((c) => c.id === x.id) ? 'in-chain' : ''}" href="${articleHref(x.id)}"><strong>${esc(x.title)}</strong><span class="small muted">${esc(x.deck)}</span></a>`).join('')}
+      ${k === 'כתבה' ? `<span class="small muted">ועוד ${nFeat - 3} כתבות, אחת לכל מודל, בחדרים למטה.</span>` : ''}</div>`;
+  };
+  return `<div class="layout lay-plain creations-page">${crumbs([['פתיחה', '#/open'], ['יצירות', null]])}
+    <h1 class="page-title">יצירות</h1>
+    <div class="why3"><span><b>למה:</b> ידע שלא יוצא החוצה לא משנה החלטות.</span><span><b>מה עושים:</b> קוראים, מדפיסים A4, ותולים בחדר במוזיאון.</span><span><b>מה יוצא:</b> ${nFeat} כתבות, ושלושה מאמרים, מסות ויצירות.</span></div>
+    <section class="kinds" aria-label="ארבעה תוצרים">${['כתבה', 'מאמר', 'מסה', 'יצירה'].map(col).join('')}</section>
+    <div class="chain-row"><span class="label">שרשרת אחת</span>${chain.map((x, i) => `${i ? '<span class="ch-arr">←</span>' : ''}<a class="press ch-step" href="${articleHref(x.id)}"><span class="small muted">${esc(x.kind)}</span><strong>${esc(x.title)}</strong></a>`).join('')}</div>
+    <app-creations src="./creations.json" heading="חדרי ההרבריום: כתבת A4 לכל נושא"></app-creations>
+  </div>`;
+}
+
+function articles(parts) {
+  if (!ART) return `<div class="layout lay-plain"><div class="card empty"><h1 class="page-title">קובץ הכתבות לא נטען.</h1><p>${lines('בדקי את החיבור ורענני את הדף.')}</p></div></div>`;
+  return articleView(parts[1]) || `<div class="layout lay-plain"><div class="card empty"><h1 class="page-title">הכתבה לא נמצאה.</h1><a class="press btn btn-main" href="${href('creations')}">לכל היצירות</a></div></div>`;
 }
 
 // ---------- יומן ----------
@@ -620,13 +793,13 @@ function sugMetric(log) {
 function logPage(params) {
   const log = store.get(LOG_KEY, []);
   if (!log.length) {
-    return `<div class="layout lay-plain">${crumbs([['בית', '#/'], ['יומן', null]])}<div class="card empty"><h1 class="page-title">היומן ריק.</h1><p>${lines('אחרי כל אבחון עונים על שאלה אחת: האם המודל שינה החלטה? התשובות נשמרות כאן, במכשיר הזה בלבד.')}</p><a class="press btn btn-main" href="${href('diagnose', { step: 0 })}">להתחיל אבחון</a></div></div>`;
+    return `<div class="layout lay-plain">${crumbs([['פתיחה', '#/open'], ['יומן', null]])}<div class="card empty"><h1 class="page-title">היומן ריק.</h1><p>${lines('אחרי כל אבחון עונים על שאלה אחת: האם המודל שינה החלטה? התשובות נשמרות כאן, במכשיר הזה בלבד.')}</p><a class="press btn btn-main" href="${href('diagnose', { step: 0 })}">להתחיל אבחון</a></div></div>`;
   }
   const n = (v) => log.filter((e) => e.changed === v).length;
   const due = log.filter((e) => !e.changed && Date.now() - new Date(e.date) > 30 * DAY).length;
   const V = { yes: 'שינה החלטה', partial: 'שינה חלקית', no: 'לא שינה' };
   const bar = (v, color) => `<div class="hbar"><span class="label">${V[v]}</span><span class="hb"><i class="grow-x" style="width:${(100 * n(v)) / log.length}%;background:${color}"></i></span><span class="num">${n(v)}</span></div>`;
-  const stats = `${crumbs([['בית', '#/'], ['יומן', null]])}
+  const stats = `${crumbs([['פתיחה', '#/open'], ['יומן', null]])}
     <h1 class="page-title">${rich(`המודל שינה החלטה ב-**${n('yes')}** מתוך **${log.length}**.`)}</h1>
     <p class="lead">${lines('זה המדד של הכלי עצמו: כלי שלא משנה החלטות הוא טקס.')}</p>
     ${bar('yes', 'var(--bank)')}${bar('partial', 'var(--ev-partial)')}${bar('no', 'var(--ink-mute)')}
@@ -665,19 +838,25 @@ function setMenuItems(page) {
 
 function render() {
   const { parts, params } = parseRoute();
-  const page = parts[0] || 'home';
+  const page = parts[0] || 'cover';
   let html;
   if (page === 'diagnose') html = diagnose(params);
   else if (page === 'result') html = result(params);
   else if (page === 'library') html = library(parts, params);
   else if (page === 'model') { const m = DATA.models.find((x) => x.id === parts[1]); if (m) { location.replace(modelHref(m)); return; } html = library(['library'], params); }
   else if (page === 'log') html = logPage(params);
-  else html = home(params);
+  else if (page === 'articles' && parts[1]) html = articles(parts, params);
+  else if (page === 'articles' || page === 'enter') { location.replace(page === 'enter' ? '#/' : href('creations')); return; }
+  else if (page === 'creations') html = ART ? creationsPage() : articles(parts);
+  else if (page === 'open') html = home(params);
+  else html = coverPage();
   app.innerHTML = html;
-  setTabs(page === 'model' ? 'library' : page === 'result' ? 'diagnose' : page);
+  setTabs(page === 'model' ? 'library' : page === 'result' ? 'diagnose' : page === 'articles' ? 'creations' : page);
+  document.body.classList.toggle('reading', page === 'articles' && !!parts[1]);
+  document.body.classList.toggle('at-cover', page === 'cover');
   if (demoTimer) { clearInterval(demoTimer); demoTimer = null; }
   setMenuItems(page);
-  if (page === 'home') mountHome();
+  if (page === 'open') mountHome();
   if (page === 'result') mountResult();
   app.querySelectorAll('textarea.field').forEach((f) => attachVoice(f));
   const h = app.querySelector('h1');
@@ -711,7 +890,7 @@ function demoGo(box, d, wrap = true) {
   fs.forEach((f, k) => f.classList.toggle('on', k === n)); demoPos(box);
   return true;
 }
-const mountVisible = () => { const page = parseRoute().parts[0] || 'home'; if (page === 'home') mountHome(); if (page === 'result') mountResult(); };
+const mountVisible = () => { const page = parseRoute().parts[0] || 'cover'; if (page === 'open') mountHome(); if (page === 'result') mountResult(); };
 
 app.addEventListener('click', (ev) => {
   const pane = ev.target.closest('[data-pane]');
@@ -754,6 +933,8 @@ app.addEventListener('click', (ev) => {
   const df = ev.target.closest('.demo-f');
   if (df) { const box = df.closest('[data-demo]'); box.querySelectorAll('.demo-f').forEach((f) => f.classList.toggle('on', f === df)); demoPos(box); return; }
   if (ev.target.closest('[data-print]')) { print(); return; }
+  const fnl = ev.target.closest('[data-fn]');
+  if (fnl) { ev.preventDefault(); const li = document.getElementById(`fn-${fnl.dataset.fn}`); if (li) { li.scrollIntoView({ behavior: 'smooth', block: 'center' }); li.classList.add('fn-on'); setTimeout(() => li.classList.remove('fn-on'), 1800); } return; }
   if (ev.target.closest('[data-apply]')) {
     const text = store.get(DRAFT_KEY, '');
     const { answers: suggested, hits } = suggest(DATA, text);
@@ -801,9 +982,10 @@ addEventListener('hashchange', () => { render(); scrollTo({ top: 0 }); });
 
 async function boot() {
   try {
-    const res = await fetch('data/models.json', { cache: 'no-cache' });
+    const [res, art] = await Promise.all([fetch('data/models.json', { cache: 'no-cache' }), fetch('data/articles.json', { cache: 'no-cache' }).catch(() => null)]);
     if (!res.ok) throw new Error(res.status);
     DATA = await res.json();
+    try { if (art && art.ok) ART = await art.json(); } catch { ART = null; } // בלי הכתבות, שאר האפליקציה עובדת
     render();
   } catch (e) {
     app.innerHTML = `<div class="layout lay-plain"><div class="card empty"><h1 class="page-title">קובץ המודלים לא נטען.</h1><p>${lines('בדקי את החיבור ורענני את הדף. אם פתחת את הקובץ ישירות מהמחשב, הפעילי שרת מקומי: npm run serve.')}</p></div></div>`;

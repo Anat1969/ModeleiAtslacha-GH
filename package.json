@@ -5,12 +5,14 @@
   "type": "module",
   "description": "מתאם מודלים: אבחון בעיה בחמש שאלות והתאמת מודל חשיבה עם מקורו האמיתי",
   "scripts": {
-    "test": "node --test tests/matcher.test.js",
+    "test": "node tools/build-creations.mjs && node --test tests/matcher.test.js tests/articles.test.js",
     "serve": "python3 -m http.server 4173",
     "e2e": "node tests/e2e.cjs",
     "check": "npm test && npm run e2e",
-    "fit": "node tests/fit.cjs http://localhost:4173/ /tmp/fit / /diagnose?step=0 /library /model/swot /log",
-    "overlap": "node tests/overlap.cjs http://localhost:4173/ / /library /model/kano",
-    "glyphs": "node tests/glyph-overlap.cjs"
+    "fit": "node tests/fit.cjs http://localhost:4173/ /tmp/fit / /open /diagnose?step=0 /library /model/swot /log",
+    "overlap": "node tests/overlap.cjs http://localhost:4173/ /open /library /model/kano",
+    "glyphs": "node tests/glyph-overlap.cjs",
+    "cover": "node tests/fixtures/cover-check.cjs http://localhost:4173/ --cover-js=tests/fixtures/cover.js",
+    "creations": "node tools/build-creations.mjs"
   }
 }
