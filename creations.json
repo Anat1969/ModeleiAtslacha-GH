@@ -76,7 +76,8 @@
      ],
      "text": "מודל שגוי עדיין מוביל, אם יודעים איפה הוא כבר לא נכון."
     }
-   ]
+   ],
+   "article": "creations/articles/idea.jpg"
   },
   {
    "id": "method",
@@ -132,7 +133,8 @@
      ],
      "text": "כל תשובה סוגרת דרכים, עד שנשאר כלי אחד."
     }
-   ]
+   ],
+   "article": "creations/articles/method.jpg"
   },
   {
    "id": "tool",
@@ -188,7 +190,8 @@
      ],
      "text": "גם כלי מדידה צריך כיול, אחרת הוא רק נראה מדויק."
     }
-   ]
+   ],
+   "article": "creations/articles/tool.jpg"
   },
   {
    "id": "time",
@@ -236,7 +239,8 @@
      ],
      "text": "שכבות מתחלפות בקצב שונה, גם ברעיונות."
     }
-   ]
+   ],
+   "article": "creations/articles/time.jpg"
   },
   {
    "id": "power",
@@ -284,7 +288,8 @@
      ],
      "text": "גם מעגל פתוח נקבע מראש."
     }
-   ]
+   ],
+   "article": "creations/articles/power.jpg"
   },
   {
    "id": "drawing",
@@ -332,7 +337,8 @@
      ],
      "text": "בהרבריום אין דגימה בלי שם ותאריך."
     }
-   ]
+   ],
+   "article": "creations/articles/drawing.jpg"
   },
   {
    "id": "expiry",
@@ -390,7 +396,8 @@
      ],
      "text": "העץ שייך לשכבה האיטית."
     }
-   ]
+   ],
+   "article": "creations/articles/expiry.jpg"
   },
   {
    "id": "key-poem",
@@ -437,7 +444,8 @@
       "4. השכבה מהירה, כמו ריהוט? ניסוי בטוח לכישלון. איטית, כמו מבנה? אל 5."
      ]
     }
-   ]
+   ],
+   "article": "creations/articles/key-poem.jpg"
   },
   {
    "id": "letter-2051",
@@ -484,7 +492,8 @@
       "ואם תרצי לדעת למה תחרגי, תדמייני שכבר נכשלת, ותכתבי את הסיבות לפני שמתחילים."
      ]
     }
-   ]
+   ],
+   "article": "creations/articles/letter-2051.jpg"
   },
   {
    "id": "eisenhower",
@@ -552,7 +561,8 @@
      ],
      "text": "הדחוף נשמע מרחוק, והחשוב גדל בשקט עד שהוא מתייבש."
     }
-   ]
+   ],
+   "article": "creations/articles/eisenhower.jpg"
   },
   {
    "id": "raci",
@@ -612,7 +622,8 @@
      ],
      "text": "כשכולם מסמנים את השטח, אף אחד לא סוגר אותו."
     }
-   ]
+   ],
+   "article": "creations/articles/raci.jpg"
   },
   {
    "id": "swot",
@@ -672,7 +683,8 @@
      ],
      "text": "התוצר נולד בבוקר ונזרק בערב, כי אף החלטה לא חיכתה לו."
     }
-   ]
+   ],
+   "article": "creations/articles/swot.jpg"
   },
   {
    "id": "five-forces",
@@ -740,7 +752,8 @@
      ],
      "text": "הכוחות מבחוץ נראים לעין, אבל מה שמחזיק הוא מה שבפנים."
     }
-   ]
+   ],
+   "article": "creations/articles/five-forces.jpg"
   },
   {
    "id": "jtbd",
@@ -808,7 +821,8 @@
      ],
      "text": "המוצר הוא התחנה, והעבודה היא הצל."
     }
-   ]
+   ],
+   "article": "creations/articles/jtbd.jpg"
   },
   {
    "id": "kano",
@@ -868,7 +882,8 @@
      ],
      "text": "תכונה מורגשת רק כשהיא חסרה."
     }
-   ]
+   ],
+   "article": "creations/articles/kano.jpg"
   },
   {
    "id": "okr",
@@ -936,7 +951,8 @@
      ],
      "text": "אפשר לעבור את כל נקודות הציון ולהגיע למקום אחר."
     }
-   ]
+   ],
+   "article": "creations/articles/okr.jpg"
   },
   {
    "id": "reference-class",
@@ -1004,7 +1020,8 @@
      ],
      "text": "המספר האישי מול הזמן שעבר בפועל."
     }
-   ]
+   ],
+   "article": "creations/articles/reference-class.jpg"
   },
   {
    "id": "rittel-webber",
@@ -1072,7 +1089,8 @@
      ],
      "text": "פתרון שחוזר כל יום, כמו בעיה חברתית שנפתרת מחדש."
     }
-   ]
+   ],
+   "article": "creations/articles/rittel-webber.jpg"
   },
   {
    "id": "arnstein",
@@ -1140,7 +1158,8 @@
      ],
      "text": "שאלות מהקהל אינן כוח. הכוח נמצא אצל מי שכותב את ההחלטה."
     }
-   ]
+   ],
+   "article": "creations/articles/arnstein.jpg"
   },
   {
    "id": "cynefin",
@@ -1208,7 +1227,8 @@
      ],
      "text": "אותו מקום עובר בין חדרים, ורק הניסוי של מחר יגלה מה התייצב."
     }
-   ]
+   ],
+   "article": "creations/articles/cynefin.jpg"
   },
   {
    "id": "bloom-revised",
@@ -1276,7 +1296,8 @@
      ],
      "text": "במקור זו רשימה אופקית של תהליכים, והמדרגות נוספו אחר כך."
     }
-   ]
+   ],
+   "article": "creations/articles/bloom-revised.jpg"
   },
   {
    "id": "ikigai-kamiya",
@@ -1336,7 +1357,8 @@
      ],
      "text": "איקיגאי כמו אצל קמיה: מישהו מחכה לך, בלי שכר ובלי תרשים."
     }
-   ]
+   ],
+   "article": "creations/articles/ikigai-kamiya.jpg"
   },
   {
    "id": "pareto",
@@ -1404,7 +1426,8 @@
      ],
      "text": "הערימה הגדולה בולטת, אבל המכתב הדק יכול להיות החשוב."
     }
-   ]
+   ],
+   "article": "creations/articles/pareto.jpg"
   },
   {
    "id": "shearing-layers",
@@ -1472,7 +1495,8 @@
      ],
      "text": "הטקס חוגג את השכבה האיטית. השינוי מתחיל בשכבה המהירה."
     }
-   ]
+   ],
+   "article": "creations/articles/shearing-layers.jpg"
   },
   {
    "id": "maslow",
@@ -1540,7 +1564,8 @@
      ],
      "text": "תשתית ושייכות באותו יום: הצרכים פועלים יחד."
     }
-   ]
+   ],
+   "article": "creations/articles/maslow.jpg"
   },
   {
    "id": "premortem",
@@ -1608,7 +1633,8 @@
      ],
      "text": "הכישלון נראה מראש למי שמסתכל מהסוף."
     }
-   ]
+   ],
+   "article": "creations/articles/premortem.jpg"
   },
   {
    "id": "ooda",
@@ -1676,7 +1702,8 @@
      ],
      "text": "תמונת המצב היא הפעולה הראשונה: הנקודות על המפה משנות את ההחלטה."
     }
-   ]
+   ],
+   "article": "creations/articles/ooda.jpg"
   },
   {
    "id": "double-diamond",
@@ -1744,7 +1771,8 @@
      ],
      "text": "התרחבות והתכנסות, כמו גל שחוזר לים."
     }
-   ]
+   ],
+   "article": "creations/articles/double-diamond.jpg"
   },
   {
    "id": "theory-of-change",
@@ -1804,7 +1832,8 @@
      ],
      "text": "התיבות יציבות; החוליה החלשה היא המעבר."
     }
-   ]
+   ],
+   "article": "creations/articles/theory-of-change.jpg"
   },
   {
    "id": "lewin",
@@ -1872,7 +1901,8 @@
      ],
      "text": "בלי כוח שמחזיק, השינוי חוזר לאחור."
     }
-   ]
+   ],
+   "article": "creations/articles/lewin.jpg"
   },
   {
    "id": "ostrom",
@@ -1940,7 +1970,8 @@
      ],
      "text": "משאב משותף מחזיק מעמד כשיש מקום ושעה קבועים לוויכוח."
     }
-   ]
+   ],
+   "article": "creations/articles/ostrom.jpg"
   },
   {
    "id": "nudge",
@@ -2008,7 +2039,8 @@
      ],
      "text": "הסימון המוכן מראש הוא מקום שבו מישהו כבר בחר."
     }
-   ]
+   ],
+   "article": "creations/articles/nudge.jpg"
   },
   {
    "id": "leverage-points",
@@ -2076,7 +2108,8 @@
      ],
      "text": "פרמטר זז, והמערכת נשארת כמות שהיא."
     }
-   ]
+   ],
+   "article": "creations/articles/leverage-points.jpg"
   },
   {
    "id": "five-whys",
@@ -2136,7 +2169,8 @@
      ],
      "text": "הגורם הקטן ביותר עוצר את הגדול ביותר, ולכן מחפשים אותו."
     }
-   ]
+   ],
+   "article": "creations/articles/five-whys.jpg"
   },
   {
    "id": "pattern-language",
@@ -2204,7 +2238,8 @@
      ],
      "text": "תבנית קטנה, ספסל, חיה רק בתוך תבנית גדולה, הרחוב."
     }
-   ]
+   ],
+   "article": "creations/articles/pattern-language.jpg"
   }
  ]
 }
